@@ -1,0 +1,72 @@
+=== 固定值 5x5 ===
+  converged                 : yes
+  ||A-U*S*V^T||_F           : 3.87227e-12
+  relative recon error      : 2.76781e-13
+  ||U^T U-I||_F             : 1.06091e-15
+  ||V^T V-I||_F             : 1.19107e-15
+  diagonal structure error  : 0
+  descending order error    : 0
+  nonnegative diagonal      : yes
+  time bidiagonalization(ms): 0.04836
+  time gkh iteration(ms)    : 0.06271
+  结果: PASS
+
+=== 随机 8x8 ===
+  converged                 : yes
+  ||A-U*S*V^T||_F           : 1.42112e-14
+  relative recon error      : 9.11652e-16
+  ||U^T U-I||_F             : 2.20907e-15
+  ||V^T V-I||_F             : 2.18224e-15
+  diagonal structure error  : 0
+  descending order error    : 0
+  nonnegative diagonal      : yes
+  time bidiagonalization(ms): 0.0438
+  time gkh iteration(ms)    : 0.158251
+  结果: PASS
+
+=== 近秩亏损 10x8 ===
+  converged                 : yes
+  ||A-U*S*V^T||_F           : 2.48512e-14
+  relative recon error      : 2.26685e-15
+  ||U^T U-I||_F             : 2.53377e-15
+  ||V^T V-I||_F             : 1.7908e-15
+  diagonal structure error  : 0
+  descending order error    : 0
+  nonnegative diagonal      : yes
+  time bidiagonalization(ms): 0.05523
+  time gkh iteration(ms)    : 0.13101
+  结果: PASS
+
+=== 随机 10x8 ===
+  converged                 : yes
+  ||A-U*S*V^T||_F           : 4.25145e-12
+  relative recon error      : 1.93237e-13
+  ||U^T U-I||_F             : 2.3068e-15
+  ||V^T V-I||_F             : 2.41997e-15
+  diagonal structure error  : 0
+  descending order error    : 0
+  nonnegative diagonal      : yes
+  time bidiagonalization(ms): 0.052341
+  time gkh iteration(ms)    : 0.14002
+  结果: PASS
+
+=== 随机 1000x1000 ===
+  converged                 : yes
+  ||A-U*S*V^T||_F           : 2.05102e-10
+  relative recon error      : 3.54668e-13
+  ||U^T U-I||_F             : 2.43292e-13
+  ||V^T V-I||_F             : 2.47137e-13
+  diagonal structure error  : 0
+  descending order error    : 0
+  nonnegative diagonal      : yes
+  time bidiagonalization(ms): 39434.4
+  time gkh iteration(ms)    : 137012
+  结果: PASS
+
+==============================
+随机种子基值: 20260410
+总上二对角化耗时(ms): 39434.6
+总GKH迭代耗时(ms): 137012
+通过: 5 / 5
+
+Authorized users only. All activities may be monitored and reported.
