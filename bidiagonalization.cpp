@@ -17,12 +17,12 @@
 // 其中 U（m×m）和 V（n×n）均为正交矩阵，B（m×n）为上双对角矩阵
 
 #include "matrix.h"
-#include <arm_neon.h>
 #include <cmath>
 #include <stdexcept>
 #include <vector>
+#include <arm_neon.h>
 
-static inline double dot_product_avx2(const double *lhs, const double *rhs, int len)
+static inline double dot_product_simd(const double *lhs, const double *rhs, int len)
 {
     float64x2_t acc = vdupq_n_f64(0.0);
     int i = 0;
@@ -43,7 +43,7 @@ static inline double dot_product_avx2(const double *lhs, const double *rhs, int 
     return sum;
 }
 
-static inline void subtract_scaled_vector_avx2(double *dst, const double *src, double scale, int len)
+static inline void subtract_scaled_vector_simd(double *dst, const double *src, double scale, int len)
 {
     const float64x2_t vscale = vdupq_n_f64(scale);
     int i = 0;
@@ -91,7 +91,7 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
     for (int k = 0; k < n; ++k)
     {
         // ================================================================
-        // 步骤 1: 从左侧作用 Householder 变换，消去第 k 列中对角线以下的元素
+        // === 步骤 1: 从左侧作用 Householder 变换，消去第 k 列中对角线以下的元素
         // ================================================================
 
         // 提取第 k 列从第 k 行往下的子向量
@@ -134,13 +134,13 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
                     {
                         column[i] = B.at(k + i, k + j);
                     }
-                    w[j] = dot_product_avx2(v.data(), column.data(), m - k);
+                    w[j] = dot_product_simd(v.data(), column.data(), m - k);
                 }
 
                 for (int i = 0; i < m - k; ++i)
                 {
                     double *row_ptr = &B.at(k + i, k);
-                    subtract_scaled_vector_avx2(row_ptr, w.data(), beta * v[i], n - k);
+                    subtract_scaled_vector_simd(row_ptr, w.data(), beta * v[i], n - k);
                 }
 
                 // 累积 U：U_new = U_old * H_k
@@ -148,13 +148,13 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
                 std::vector<double> wU(m, 0.0);
                 for (int i = 0; i < m; ++i)
                 {
-                    wU[i] = dot_product_avx2(&U.at(i, k), v.data(), m - k);
+                    wU[i] = dot_product_simd(&U.at(i, k), v.data(), m - k);
                 }
 
                 for (int i = 0; i < m; ++i)
                 {
                     double *row_ptr = &U.at(i, k);
-                    subtract_scaled_vector_avx2(row_ptr, v.data(), beta * wU[i], m - k);
+                    subtract_scaled_vector_simd(row_ptr, v.data(), beta * wU[i], m - k);
                 }
             }
         }
@@ -167,8 +167,8 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
         }
 
         // ================================================================
-        // 步骤 2: 从右侧作用 Householder 变换，消去第 k 行中 (k,k+2) 及右边的元素
-        //        （只在 k < n-2 时需要）
+        // ===  步骤 2: 从右侧作用 Householder 变换，消去第 k 行中 (k,k+2) 及右边的元素
+        // ===        （只在 k < n-2 时需要）
         // ================================================================
 
         if (k < n - 2)
@@ -205,12 +205,12 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
                     std::vector<double> w(m - k, 0.0);
                     for (int i = 0; i < m - k; ++i)
                     {
-                        w[i] = dot_product_avx2(&B.at(k + i, k + 1), v.data(), n - k - 1);
+                        w[i] = dot_product_simd(&B.at(k + i, k + 1), v.data(), n - k - 1);
                     }
                     for (int i = 0; i < m - k; ++i)
                     {
                         double *row_ptr = &B.at(k + i, k + 1);
-                        subtract_scaled_vector_avx2(row_ptr, v.data(), beta * w[i], n - k - 1);
+                        subtract_scaled_vector_simd(row_ptr, v.data(), beta * w[i], n - k - 1);
                     }
 
                     // 累积 V：V_new = V_old * V_k
@@ -218,12 +218,12 @@ Matrix to_bidiagonal(const Matrix &A, Matrix &U, Matrix &V)
                     std::vector<double> wV(n, 0.0);
                     for (int i = 0; i < n; ++i)
                     {
-                        wV[i] = dot_product_avx2(&V.at(i, k + 1), v.data(), n - k - 1);
+                        wV[i] = dot_product_simd(&V.at(i, k + 1), v.data(), n - k - 1);
                     }
                     for (int i = 0; i < n; ++i)
                     {
                         double *row_ptr = &V.at(i, k + 1);
-                        subtract_scaled_vector_avx2(row_ptr, v.data(), beta * wV[i], n - k - 1);
+                        subtract_scaled_vector_simd(row_ptr, v.data(), beta * wV[i], n - k - 1);
                     }
                 }
             }

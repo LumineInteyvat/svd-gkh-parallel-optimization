@@ -1,0 +1,30 @@
+
+ Performance counter stats for './main 20260410':
+
+         53,450.13 msec task-clock:u              #    1.000 CPUs utilized          
+                 0      context-switches:u        #    0.000 K/sec                  
+                 0      cpu-migrations:u          #    0.000 K/sec                  
+             7,510      page-faults:u             #    0.141 K/sec                  
+   137,574,249,706      cycles:u                  #    2.574 GHz                    
+   118,961,774,312      instructions:u            #    0.86  insn per cycle         
+   <not supported>      branches:u                                                  
+        22,745,575      branch-misses:u                                             
+    44,528,786,158      L1-dcache-loads:u         #  833.090 M/sec                  
+     2,155,117,302      L1-dcache-load-misses:u   #    4.84% of all L1-dcache accesses
+     3,408,100,187      LLC-loads:u               #   63.762 M/sec                  
+       199,558,678      LLC-load-misses:u         #    5.86% of all LL-cache accesses
+    29,820,420,663      L1-icache-loads:u         #  557.911 M/sec                  
+           416,172      L1-icache-load-misses:u   #    0.00% of all L1-icache accesses
+    60,994,385,889      dTLB-loads:u              # 1141.146 M/sec                  
+     1,538,478,884      dTLB-load-misses:u        #    2.52% of all dTLB cache accesses
+    29,820,420,663      iTLB-loads:u              #  557.911 M/sec                  
+           292,714      iTLB-load-misses:u        #    0.00% of all iTLB cache accesses
+   <not supported>      L1-dcache-prefetches:u                                      
+   <not supported>      L1-dcache-prefetch-misses:u                                   
+
+      53.460381931 seconds time elapsed
+
+      53.306488000 seconds user
+       0.039718000 seconds sys
+
+
