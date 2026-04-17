@@ -1,72 +1,73 @@
 === 固定值 5x5 ===
   converged                 : yes
-  ||A-U*S*V^T||_F           : 3.87116e-12
-  relative recon error      : 2.76702e-13
-  ||U^T U-I||_F             : 1.55583e-15
-  ||V^T V-I||_F             : 1.42322e-15
+  ||A-U*S*V^T||_F           : 3.87158e-12
+  relative recon error      : 2.76731e-13
+  ||U^T U-I||_F             : 1.20168e-15
+  ||V^T V-I||_F             : 1.53618e-15
   diagonal structure error  : 0
   descending order error    : 0
   nonnegative diagonal      : yes
-  time bidiagonalization(ms): 0.02558
-  time gkh iteration(ms)    : 0.0198
+  time bidiagonalization(ms): 0.01053
+  time gkh iteration(ms)    : 0.01755
   结果: PASS
 
 === 随机 8x8 ===
   converged                 : yes
-  ||A-U*S*V^T||_F           : 1.12327e-14
-  relative recon error      : 7.41499e-16
-  ||U^T U-I||_F             : 1.80321e-15
-  ||V^T V-I||_F             : 1.52765e-15
+  ||A-U*S*V^T||_F           : 2.11784e-14
+  relative recon error      : 1.35859e-15
+  ||U^T U-I||_F             : 2.2172e-15
+  ||V^T V-I||_F             : 3.15697e-15
   diagonal structure error  : 0
   descending order error    : 0
   nonnegative diagonal      : yes
-  time bidiagonalization(ms): 0.00986
-  time gkh iteration(ms)    : 0.01561
+  time bidiagonalization(ms): 0.01041
+  time gkh iteration(ms)    : 0.02972
   结果: PASS
 
 === 近秩亏损 10x8 ===
   converged                 : yes
-  ||A-U*S*V^T||_F           : 2.09799e-13
-  relative recon error      : 1.94571e-14
-  ||U^T U-I||_F             : 2.46675e-15
-  ||V^T V-I||_F             : 2.23351e-15
+  ||A-U*S*V^T||_F           : 2.36989e-14
+  relative recon error      : 2.16174e-15
+  ||U^T U-I||_F             : 2.33696e-15
+  ||V^T V-I||_F             : 1.71358e-15
   diagonal structure error  : 0
   descending order error    : 0
   nonnegative diagonal      : yes
-  time bidiagonalization(ms): 0.01031
-  time gkh iteration(ms)    : 0.01808
+  time bidiagonalization(ms): 0.01139
+  time gkh iteration(ms)    : 0.02846
   结果: PASS
 
 === 随机 10x8 ===
   converged                 : yes
-  ||A-U*S*V^T||_F           : 1.32266e-11
-  relative recon error      : 6.32491e-13
-  ||U^T U-I||_F             : 2.43461e-15
-  ||V^T V-I||_F             : 1.83272e-15
+  ||A-U*S*V^T||_F           : 4.25119e-12
+  relative recon error      : 1.93225e-13
+  ||U^T U-I||_F             : 2.42015e-15
+  ||V^T V-I||_F             : 1.66932e-15
   diagonal structure error  : 0
   descending order error    : 0
   nonnegative diagonal      : yes
-  time bidiagonalization(ms): 0.00743
-  time gkh iteration(ms)    : 0.01561
+  time bidiagonalization(ms): 0.00834
+  time gkh iteration(ms)    : 0.03017
   结果: PASS
 
 === 随机 1000x1000 ===
   converged                 : yes
-  ||A-U*S*V^T||_F           : 1.84725e-10
-  relative recon error      : 3.19182e-13
-  ||U^T U-I||_F             : 2.38363e-13
-  ||V^T V-I||_F             : 2.37297e-13
+  ||A-U*S*V^T||_F           : 2.0512e-10
+  relative recon error      : 3.54698e-13
+  ||U^T U-I||_F             : 2.35639e-13
+  ||V^T V-I||_F             : 2.31851e-13
   diagonal structure error  : 0
   descending order error    : 0
   nonnegative diagonal      : yes
-  time bidiagonalization(ms): 7247.83
-  time gkh iteration(ms)    : 42223.1
+  time bidiagonalization(ms): 4627.22
+  time gkh iteration(ms)    : 49759.2
   结果: PASS
 
 ==============================
-随机种子基值: 20260409
-总上二对角化耗时(ms): 7247.89
-总GKH迭代耗时(ms): 42223.1
+随机种子基值: 20260410
+总上二对角化耗时(ms): 4627.26
+总GKH迭代耗时(ms): 49759.3
 通过: 5 / 5
 
 Authorized users only. All activities may be monitored and reported.
+/home/s2412737/files: No such file or directory

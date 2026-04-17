@@ -10,6 +10,7 @@ Traceback (most recent call last):
 AttributeError: module 'version' has no attribute 'VERSION'
 
 Authorized users only. All activities may be monitored and reported.
+/home/s2412737/main: Text file busy
 
 Authorized users only. All activities may be monitored and reported.
 Traceback (most recent call last):
@@ -22,3 +23,5 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.9/site-packages/psshlib/cli.py", line 22, in common_parser
     version=version.VERSION)
 AttributeError: module 'version' has no attribute 'VERSION'
+rm: cannot remove '/home/s2412737/main': No such file or directory
+rm: cannot remove '/home/s2412737/files/': No such file or directory

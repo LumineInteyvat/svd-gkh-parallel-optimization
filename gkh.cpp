@@ -1,6 +1,7 @@
 #include "gkh.h"
 
 #include "givens.h"
+#include <arm_neon.h>
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -23,23 +24,68 @@ namespace
     // TODO(SIMD编程)：这里的旋转显然可以并行化，且难度很低，请实现。
     static void apply_left_rows(Matrix &M, int r0, int r1, double c, double s)
     {
-        for (int j = 0; j < M.cols(); ++j)
+        const int n = M.cols();
+        const int n2 = n & ~1;
+        double *p0 = &M.at(r0, 0);
+        double *p1 = &M.at(r1, 0);
+        const float64x2_t vc = vdupq_n_f64(c);
+        const float64x2_t vs = vdupq_n_f64(s);
+
+        int j = 0;
+        for (; j < n2; j += 2)
         {
-            double a = M.at(r0, j);
-            double b = M.at(r1, j);
-            M.at(r0, j) = c * a + s * b;
-            M.at(r1, j) = -s * a + c * b;
+            const float64x2_t a = vld1q_f64(p0 + j);
+            const float64x2_t b = vld1q_f64(p1 + j);
+            const float64x2_t new_p0 = vaddq_f64(vmulq_f64(vc, a), vmulq_f64(vs, b));
+            const float64x2_t new_p1 = vsubq_f64(vmulq_f64(vc, b), vmulq_f64(vs, a));
+            vst1q_f64(p0 + j, new_p0);
+            vst1q_f64(p1 + j, new_p1);
+        }
+
+        for (; j < n; ++j)
+        {
+            const double a = p0[j];
+            const double b = p1[j];
+            p0[j] = c * a + s * b;
+            p1[j] = -s * a + c * b;
         }
     }
 
     // 对矩阵 M 的两列 c0, c1 右乘 Givens 旋转 [c s; -s c]。
     // 即 M <- M * R，其中 R 只作用在第 c0/c1 两列上。
+    // TODO(SIMD编程)：这里的旋转显然可以并行化，且难度很低，请实现。
     static void apply_right_cols(Matrix &M, int c0, int c1, double c, double s)
     {
-        for (int i = 0; i < M.rows(); ++i)
+        const int m = M.rows();
+        const int m2 = m & ~1;
+        const float64x2_t vc = vdupq_n_f64(c);
+        const float64x2_t vs = vdupq_n_f64(s);
+
+        int i = 0;
+        for (; i < m2; i += 2)
         {
-            double a = M.at(i, c0);
-            double b = M.at(i, c1);
+            double a_buf[2] = {M.at(i, c0), M.at(i + 1, c0)};
+            double b_buf[2] = {M.at(i, c1), M.at(i + 1, c1)};
+            const float64x2_t a = vld1q_f64(a_buf);
+            const float64x2_t b = vld1q_f64(b_buf);
+            const float64x2_t r0 = vsubq_f64(vmulq_f64(a, vc), vmulq_f64(b, vs));
+            const float64x2_t r1 = vaddq_f64(vmulq_f64(a, vs), vmulq_f64(b, vc));
+
+            double out0[2];
+            double out1[2];
+            vst1q_f64(out0, r0);
+            vst1q_f64(out1, r1);
+
+            M.at(i, c0) = out0[0];
+            M.at(i, c1) = out1[0];
+            M.at(i + 1, c0) = out0[1];
+            M.at(i + 1, c1) = out1[1];
+        }
+
+        for (; i < m; ++i)
+        {
+            const double a = M.at(i, c0);
+            const double b = M.at(i, c1);
             M.at(i, c0) = a * c - b * s;
             M.at(i, c1) = a * s + b * c;
         }
