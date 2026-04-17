@@ -1,0 +1,1045 @@
+ Percent |	Source code & Disassembly of main for cycles:u (6712 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :            Disassembly of section .text:
+         :
+         :            00000000004040d0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)>:
+         :            to_bidiagonal(Matrix const&, Matrix&, Matrix&):
+    0.00 :   4040d0: stp     x29, x30, [sp, #-384]!
+    0.00 :   4040d4: mov     x29, sp
+    0.00 :   4040d8: stp     x19, x20, [sp, #16]
+    0.00 :   4040dc: mov     x19, x0
+    0.00 :   4040e0: stp     x21, x22, [sp, #32]
+    0.00 :   4040e4: ldp     w21, w0, [x0]
+    0.00 :   4040e8: stp     x27, x28, [sp, #80]
+    0.00 :   4040ec: stp     d8, d9, [sp, #96]
+    0.00 :   4040f0: stp     d10, d11, [sp, #112]
+    0.00 :   4040f4: str     w0, [sp, #160]
+    0.00 :   4040f8: stp     x2, x1, [sp, #168]
+    0.00 :   4040fc: cmp     w0, w21
+    0.00 :   404100: b.gt    405040 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf70>
+    0.00 :   404104: stp     x25, x26, [sp, #64]
+    0.00 :   404108: add     x25, x8, #0x8
+    0.00 :   40410c: ldr     w0, [sp, #160]
+    0.00 :   404110: stp     x23, x24, [sp, #48]
+    0.00 :   404114: mov     x24, x8
+    0.00 :   404118: ldr     x20, [x19, #16]
+    0.00 :   40411c: stp     w21, w0, [x8]
+    0.00 :   404120: ldr     x0, [x19, #8]
+    0.00 :   404124: str     xzr, [x8, #8]
+    0.00 :   404128: stp     xzr, xzr, [x25, #8]
+    0.00 :   40412c: subs    x20, x20, x0
+    0.00 :   404130: b.eq    4047ec <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x71c>  // b.none
+    0.00 :   404134: mov     x0, #0x7ffffffffffffff8         // #9223372036854775800
+    0.00 :   404138: cmp     x20, x0
+    0.00 :   40413c: b.hi    405028 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf58>  // b.pmore
+    0.00 :   404140: mov     x0, x20
+    0.00 :   404144: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404148: mov     x3, x0
+    0.00 :   40414c: str     x3, [x24, #8]
+    0.00 :   404150: add     x20, x3, x20
+    0.00 :   404154: stp     x3, x20, [x25, #8]
+    0.00 :   404158: ldp     x1, x0, [x19, #8]
+    0.00 :   40415c: sub     x19, x0, x1
+    0.00 :   404160: cmp     x1, x0
+    0.00 :   404164: b.eq    404178 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa8>  // b.none
+    0.00 :   404168: mov     x0, x3
+    0.00 :   40416c: mov     x2, x19
+    0.00 :   404170: bl      4012d0 <memmove@plt>
+    0.00 :   404174: mov     x3, x0
+    0.00 :   404178: mul     w0, w21, w21
+    0.00 :   40417c: add     x3, x3, x19
+    0.00 :   404180: str     x3, [x25, #8]
+    0.00 :   404184: cbz     w0, 4047f4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x724>
+    0.00 :   404188: sbfiz   x19, x0, #3, #32
+    0.00 :   40418c: mov     x0, x19
+    0.00 :   404190: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404194: mov     x2, x19
+    0.00 :   404198: mov     x20, x0
+    0.00 :   40419c: add     x19, x0, x19
+    0.00 :   4041a0: mov     w1, #0x0                        // #0
+    0.00 :   4041a4: bl      401210 <memset@plt>
+    0.00 :   4041a8: ldr     x2, [sp, #176]
+    0.00 :   4041ac: add     x1, x2, #0x8
+    0.00 :   4041b0: mov     x3, x1
+    0.00 :   4041b4: str     x3, [sp, #216]
+    0.00 :   4041b8: ldr     x0, [x2, #8]
+    0.00 :   4041bc: ldr     x1, [x1, #16]
+    0.00 :   4041c0: stp     w21, w21, [x2]
+    0.00 :   4041c4: str     x20, [x2, #8]
+    0.00 :   4041c8: stp     x19, x19, [x3, #8]
+    0.00 :   4041cc: cbz     x0, 4041d8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x108>
+    0.00 :   4041d0: sub     x1, x1, x0
+    0.00 :   4041d4: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   4041d8: cmp     w21, #0x0
+    0.00 :   4041dc: b.le    404214 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x144>
+    0.00 :   4041e0: ldr     x0, [sp, #176]
+    0.00 :   4041e4: mov     w1, #0x0                        // #0
+    0.00 :   4041e8: fmov    d0, #1.000000000000000000e+00
+    0.00 :   4041ec: ldrsw   x2, [x0, #4]
+    0.00 :   4041f0: ldr     x0, [x0, #8]
+    0.00 :   4041f4: add     x2, x2, #0x1
+    0.00 :   4041f8: lsl     x2, x2, #3
+    0.00 :   4041fc: nop
+    0.00 :   404200: add     w1, w1, #0x1
+    0.00 :   404204: str     d0, [x0]
+    0.00 :   404208: add     x0, x0, x2
+    0.00 :   40420c: cmp     w1, w21
+    0.00 :   404210: b.ne    404200 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x130>  // b.any
+    0.00 :   404214: ldr     w0, [sp, #160]
+    0.00 :   404218: mov     x20, #0x0                       // #0
+    0.00 :   40421c: mov     x19, #0x0                       // #0
+    0.00 :   404220: mul     w0, w0, w0
+    0.00 :   404224: cbz     w0, 404248 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x178>
+    0.00 :   404228: sbfiz   x19, x0, #3, #32
+    0.00 :   40422c: mov     x0, x19
+    0.00 :   404230: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404234: mov     x2, x19
+    0.00 :   404238: mov     x20, x0
+    0.00 :   40423c: add     x19, x0, x19
+    0.00 :   404240: mov     w1, #0x0                        // #0
+    0.00 :   404244: bl      401210 <memset@plt>
+    0.00 :   404248: ldr     x2, [sp, #168]
+    0.00 :   40424c: ldr     w3, [sp, #160]
+    0.00 :   404250: add     x1, x2, #0x8
+    0.00 :   404254: str     x1, [sp, #208]
+    0.00 :   404258: stp     w3, w3, [x2]
+    0.00 :   40425c: mov     x3, x1
+    0.00 :   404260: ldr     x0, [x2, #8]
+    0.00 :   404264: ldr     x1, [x1, #16]
+    0.00 :   404268: str     x20, [x2, #8]
+    0.00 :   40426c: stp     x19, x19, [x3, #8]
+    0.00 :   404270: cbz     x0, 40427c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x1ac>
+    0.00 :   404274: sub     x1, x1, x0
+    0.00 :   404278: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   40427c: ldr     w3, [sp, #160]
+    0.00 :   404280: cmp     w3, #0x0
+    0.00 :   404284: b.le    4046e8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x618>
+    0.00 :   404288: ldr     x0, [sp, #168]
+    0.00 :   40428c: mov     w1, #0x0                        // #0
+    0.00 :   404290: fmov    d0, #1.000000000000000000e+00
+    0.00 :   404294: ldrsw   x2, [x0, #4]
+    0.00 :   404298: ldr     x0, [x0, #8]
+    0.00 :   40429c: add     x2, x2, #0x1
+    0.00 :   4042a0: lsl     x2, x2, #3
+    0.00 :   4042a4: nop
+    0.00 :   4042a8: add     w1, w1, #0x1
+    0.00 :   4042ac: str     d0, [x0]
+    0.00 :   4042b0: add     x0, x0, x2
+    0.00 :   4042b4: cmp     w1, w3
+    0.00 :   4042b8: b.ne    4042a8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x1d8>  // b.any
+    0.00 :   4042bc: sxtw    x0, w21
+    0.00 :   4042c0: mov     x1, x0
+    0.00 :   4042c4: str     x1, [sp, #184]
+    0.00 :   4042c8: mov     x0, #0xfffffffffffffff          // #1152921504606846975
+    0.00 :   4042cc: cmp     x1, x0
+    0.00 :   4042d0: b.hi    4044b0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x3e0>  // b.pmore
+    0.00 :   4042d4: ldr     x28, [sp, #184]
+    0.00 :   4042d8: mov     w19, w21
+    0.00 :   4042dc: ldr     w0, [sp, #160]
+    0.00 :   4042e0: mov     x22, #0x0                       // #0
+    0.00 :   4042e4: fmov    d11, #2.000000000000000000e+00
+    0.00 :   4042e8: sub     w20, w0, #0x1
+    0.00 :   4042ec: lsl     x1, x28, #3
+    0.00 :   4042f0: str     x1, [sp, #232]
+    0.00 :   4042f4: mov     w1, w20
+    0.00 :   4042f8: str     x1, [sp, #144]
+    0.00 :   4042fc: sbfiz   x1, x0, #3, #32
+    0.00 :   404300: str     x1, [sp, #224]
+    0.00 :   404304: sub     w1, w0, #0x3
+    0.00 :   404308: sub     w0, w0, #0x2
+    0.00 :   40430c: str     w0, [sp, #156]
+    0.00 :   404310: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   404314: str     w1, [sp, #136]
+    0.00 :   404318: sub     w1, w21, #0x1
+    0.00 :   40431c: str     w1, [sp, #164]
+    0.00 :   404320: ldr     d9, [x0, #1344]
+    0.00 :   404324: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   404328: ldr     d10, [x0, #1352]
+    0.00 :   40432c: nop
+    0.00 :   404330: str     w22, [sp, #132]
+    0.00 :   404334: lsl     x26, x28, #3
+    0.00 :   404338: str     w22, [sp, #152]
+    0.00 :   40433c: stp     xzr, xzr, [sp, #264]
+    0.00 :   404340: str     xzr, [sp, #280]
+    0.00 :   404344: cbz     x28, 4043f0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x320>
+    0.00 :   404348: mov     x0, x26
+    0.00 :   40434c: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404350: add     x27, x0, x26
+    0.00 :   404354: str     x0, [sp, #264]
+    0.00 :   404358: str     x27, [sp, #280]
+    0.00 :   40435c: mov     x23, x0
+    0.00 :   404360: cmp     x27, x0
+    0.00 :   404364: b.eq    404400 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x330>  // b.none
+    0.00 :   404368: mov     x2, x26
+    0.00 :   40436c: mov     w1, #0x0                        // #0
+    0.00 :   404370: bl      401210 <memset@plt>
+    0.00 :   404374: str     x27, [sp, #272]
+    0.00 :   404378: cmp     w19, #0x0
+    0.00 :   40437c: b.le    4043c0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x2f0>
+    0.00 :   404380: ldr     w1, [x24, #4]
+    0.00 :   404384: mov     x0, #0x0                        // #0
+    0.00 :   404388: ldr     x3, [x25]
+    0.00 :   40438c: sbfiz   x2, x1, #3, #32
+    0.00 :   404390: mul     w1, w1, w22
+    0.00 :   404394: add     x1, x22, w1, sxtw
+    0.00 :   404398: add     x1, x3, x1, lsl #3
+    0.00 :   40439c: nop
+    0.00 :   4043a0: ldr     d0, [x1]
+    0.01 :   4043a4: add     x1, x1, x2
+    0.24 :   4043a8: str     d0, [x23, x0, lsl #3]
+    0.00 :   4043ac: add     x0, x0, #0x1
+    0.00 :   4043b0: cmp     w19, w0
+    0.00 :   4043b4: b.gt    4043a0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x2d0>
+    0.00 :   4043b8: cmp     x23, x27
+    0.00 :   4043bc: b.eq    40440c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x33c>  // b.none
+    0.00 :   4043c0: movi    d8, #0x0
+    0.00 :   4043c4: mov     x0, x23
+    0.00 :   4043c8: ldr     d1, [x0], #8
+    0.00 :   4043cc: fmadd   d8, d1, d1, d8
+    0.03 :   4043d0: cmp     x27, x0
+    0.00 :   4043d4: b.ne    4043c8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x2f8>  // b.any
+    0.00 :   4043d8: fcmp    d8, #0.0
+    0.00 :   4043dc: b.pl    404410 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x340>  // b.nfrst
+    0.00 :   4043e0: fmov    d0, d8
+    0.00 :   4043e4: bl      4013e0 <sqrt@plt>
+    0.00 :   4043e8: fmov    d8, d0
+    0.00 :   4043ec: b       404414 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x344>
+    0.00 :   4043f0: mov     x23, #0x0                       // #0
+    0.00 :   4043f4: mov     x27, #0x0                       // #0
+    0.00 :   4043f8: str     xzr, [sp, #264]
+    0.00 :   4043fc: str     xzr, [sp, #280]
+    0.00 :   404400: str     x27, [sp, #272]
+    0.00 :   404404: cmp     w19, #0x0
+    0.00 :   404408: b.gt    404380 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x2b0>
+    0.00 :   40440c: movi    d8, #0x0
+    0.00 :   404410: fsqrt   d8, d8
+    0.00 :   404414: fcmpe   d8, d9
+    0.00 :   404418: b.gt    4044bc <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x3ec>
+    0.00 :   40441c: ldr     w0, [sp, #132]
+    0.00 :   404420: add     w23, w0, #0x1
+    0.00 :   404424: cmp     w23, w21
+    0.00 :   404428: b.ge    40445c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x38c>  // b.tcont
+    0.00 :   40442c: ldr     w0, [x24, #4]
+    0.00 :   404430: mov     w1, w23
+    0.00 :   404434: ldr     x3, [x25]
+    0.00 :   404438: sbfiz   x2, x0, #3, #32
+    0.00 :   40443c: mul     w0, w23, w0
+    0.00 :   404440: add     x0, x22, w0, sxtw
+    0.00 :   404444: add     x0, x3, x0, lsl #3
+    0.12 :   404448: add     w1, w1, #0x1
+    0.00 :   40444c: str     xzr, [x0]
+    0.00 :   404450: add     x0, x0, x2
+    0.00 :   404454: cmp     w1, w21
+    0.00 :   404458: b.ne    404448 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x378>  // b.any
+    0.00 :   40445c: ldr     w0, [sp, #156]
+    0.00 :   404460: cmp     w0, w22
+    0.00 :   404464: b.gt    4045a4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x4d4>
+    0.00 :   404468: ldr     x0, [sp, #264]
+    0.00 :   40446c: cbz     x0, 40447c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x3ac>
+    0.00 :   404470: ldr     x1, [sp, #280]
+    0.00 :   404474: sub     x1, x1, x0
+    0.00 :   404478: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   40447c: ldr     x0, [sp, #144]
+    0.00 :   404480: cmp     x0, x22
+    0.00 :   404484: b.eq    4046e8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x618>  // b.none
+    0.00 :   404488: ldr     w0, [sp, #136]
+    0.00 :   40448c: sub     x28, x28, #0x1
+    0.00 :   404490: sub     w19, w19, #0x1
+    0.00 :   404494: add     x22, x22, #0x1
+    0.00 :   404498: sub     w0, w0, #0x1
+    0.00 :   40449c: str     w0, [sp, #136]
+    0.00 :   4044a0: sub     w20, w20, #0x1
+    0.00 :   4044a4: mov     x0, #0xfffffffffffffff          // #1152921504606846975
+    0.00 :   4044a8: cmp     x28, x0
+    0.00 :   4044ac: b.ls    404330 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x260>  // b.plast
+    0.00 :   4044b0: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   4044b4: add     x0, x0, #0x150
+    0.00 :   4044b8: bl      401200 <std::__throw_length_error(char const*)@plt>
+    0.00 :   4044bc: ldr     w0, [sp, #164]
+    0.00 :   4044c0: cmp     w0, w22
+    0.00 :   4044c4: b.le    40441c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x34c>
+    0.00 :   4044c8: ldp     x1, x0, [sp, #264]
+    0.00 :   4044cc: fneg    d0, d8
+    0.00 :   4044d0: ldr     d1, [x1]
+    0.00 :   4044d4: sub     x23, x0, x1
+    0.00 :   4044d8: stp     xzr, xzr, [sp, #288]
+    0.00 :   4044dc: mov     x27, x23
+    0.00 :   4044e0: fcmpe   d1, #0.0
+    0.00 :   4044e4: str     xzr, [sp, #304]
+    0.00 :   4044e8: fcsel   d8, d8, d0, ge  // ge = tcont
+    0.00 :   4044ec: cbz     x23, 404574 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x4a4>
+    0.00 :   4044f0: mov     x0, #0x7ffffffffffffff8         // #9223372036854775800
+    0.00 :   4044f4: cmp     x23, x0
+    0.00 :   4044f8: b.hi    405030 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf60>  // b.pmore
+    0.00 :   4044fc: mov     x0, x23
+    0.00 :   404500: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404504: mov     x3, x0
+    0.00 :   404508: add     x23, x0, x23
+    0.00 :   40450c: ldp     x1, x0, [sp, #264]
+    0.00 :   404510: stp     x3, x3, [sp, #288]
+    0.00 :   404514: str     x23, [sp, #304]
+    0.00 :   404518: sub     x2, x0, x1
+    0.00 :   40451c: cmp     x1, x0
+    0.00 :   404520: b.ne    40458c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x4bc>  // b.any
+    0.00 :   404524: ldr     d0, [x3]
+    0.00 :   404528: add     x2, x3, x2
+    0.00 :   40452c: str     x2, [sp, #296]
+    0.00 :   404530: fadd    d0, d8, d0
+    0.00 :   404534: str     d0, [x3]
+    0.00 :   404538: cmp     x3, x2
+    0.00 :   40453c: b.eq    404564 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x494>  // b.none
+    0.00 :   404540: movi    d8, #0x0
+    0.00 :   404544: add     x1, x3, #0x8
+    0.00 :   404548: b       404550 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x480>
+    0.00 :   40454c: ldr     d0, [x1], #8
+    0.00 :   404550: fmadd   d8, d0, d0, d8
+    0.00 :   404554: cmp     x2, x1
+    0.00 :   404558: b.ne    40454c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x47c>  // b.any
+    0.00 :   40455c: fcmpe   d8, d10
+    0.00 :   404560: b.gt    404990 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x8c0>
+    0.00 :   404564: mov     x1, x27
+    0.00 :   404568: mov     x0, x3
+    0.00 :   40456c: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404570: b       40441c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x34c>
+    0.00 :   404574: stp     xzr, xzr, [sp, #288]
+    0.00 :   404578: mov     x2, #0x0                        // #0
+    0.00 :   40457c: mov     x3, #0x0                        // #0
+    0.00 :   404580: str     xzr, [sp, #304]
+    0.00 :   404584: cmp     x1, x0
+    0.00 :   404588: b.eq    404d8c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xcbc>  // b.none
+    0.00 :   40458c: mov     x0, x3
+    0.00 :   404590: str     x2, [sp, #192]
+    0.00 :   404594: bl      4012d0 <memmove@plt>
+    0.00 :   404598: mov     x3, x0
+    0.00 :   40459c: ldr     x2, [sp, #192]
+    0.00 :   4045a0: b       404524 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x454>
+    0.00 :   4045a4: sxtw    x0, w20
+    0.00 :   4045a8: mov     x1, #0xfffffffffffffff          // #1152921504606846975
+    0.00 :   4045ac: cmp     x0, x1
+    0.00 :   4045b0: b.hi    40501c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf4c>  // b.pmore
+    0.00 :   4045b4: stp     xzr, xzr, [sp, #288]
+    0.00 :   4045b8: lsl     x27, x0, #3
+    0.00 :   4045bc: str     xzr, [sp, #304]
+    0.00 :   4045c0: cbz     x0, 404674 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5a4>
+    0.00 :   4045c4: mov     x0, x27
+    0.00 :   4045c8: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   4045cc: add     x3, x0, x27
+    0.00 :   4045d0: str     x0, [sp, #288]
+    0.00 :   4045d4: str     x3, [sp, #304]
+    0.00 :   4045d8: mov     x4, x0
+    0.00 :   4045dc: cmp     x3, x0
+    0.00 :   4045e0: b.eq    404ff4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf24>  // b.none
+    0.00 :   4045e4: mov     x2, x27
+    0.00 :   4045e8: mov     w1, #0x0                        // #0
+    0.00 :   4045ec: stp     x3, x0, [sp, #192]
+    0.00 :   4045f0: bl      401210 <memset@plt>
+    0.00 :   4045f4: cmp     w20, #0x0
+    0.00 :   4045f8: ldp     x3, x4, [sp, #192]
+    0.00 :   4045fc: str     x3, [sp, #296]
+    0.00 :   404600: b.le    404644 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x574>
+    0.00 :   404604: ldr     w0, [x24, #4]
+    0.00 :   404608: mov     x1, #0x0                        // #0
+    0.00 :   40460c: ldr     w5, [sp, #152]
+    0.00 :   404610: ldr     x2, [x25]
+    0.00 :   404614: mul     w0, w5, w0
+    0.00 :   404618: add     x0, x22, w0, sxtw
+    0.00 :   40461c: add     x0, x0, #0x1
+    0.00 :   404620: add     x0, x2, x0, lsl #3
+    0.00 :   404624: nop
+    0.00 :   404628: ldr     d0, [x0, x1, lsl #3]
+    0.00 :   40462c: str     d0, [x4, x1, lsl #3]
+    0.00 :   404630: add     x1, x1, #0x1
+    0.00 :   404634: cmp     w20, w1
+    0.00 :   404638: b.gt    404628 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x558>
+    0.00 :   40463c: cmp     x3, x4
+    0.00 :   404640: b.eq    405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>  // b.none
+    0.00 :   404644: movi    d0, #0x0
+    0.00 :   404648: mov     x0, x4
+    0.00 :   40464c: nop
+    0.00 :   404650: ldr     d1, [x0], #8
+    0.02 :   404654: fmadd   d0, d1, d1, d0
+    0.01 :   404658: cmp     x3, x0
+    0.00 :   40465c: b.ne    404650 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x580>  // b.any
+    0.00 :   404660: fcmp    d0, #0.0
+    0.00 :   404664: b.pl    404680 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5b0>  // b.nfrst
+    0.00 :   404668: bl      4013e0 <sqrt@plt>
+    0.00 :   40466c: fmov    d8, d0
+    0.00 :   404670: b       404684 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5b4>
+    0.00 :   404674: movi    d0, #0x0
+    0.00 :   404678: stp     xzr, xzr, [sp, #288]
+    0.00 :   40467c: str     xzr, [sp, #304]
+    0.00 :   404680: fsqrt   d8, d0
+    0.00 :   404684: fcmpe   d8, d9
+    0.00 :   404688: b.gt    404710 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x640>
+    0.00 :   40468c: ldr     w0, [sp, #132]
+    0.00 :   404690: add     w1, w0, #0x2
+    0.00 :   404694: ldr     w0, [sp, #160]
+    0.00 :   404698: cmp     w1, w0
+    0.00 :   40469c: b.ge    4046d0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x600>  // b.tcont
+    0.00 :   4046a0: sxtw    x3, w1
+    0.00 :   4046a4: ldr     w0, [x24, #4]
+    0.00 :   4046a8: ldr     x1, [sp, #136]
+    0.00 :   4046ac: ldr     x4, [x25]
+    0.00 :   4046b0: ubfiz   x2, x1, #3, #32
+    0.00 :   4046b4: ldr     w1, [sp, #152]
+    0.00 :   4046b8: add     x2, x2, #0x8
+    0.00 :   4046bc: mul     w0, w1, w0
+    0.00 :   4046c0: mov     w1, #0x0                        // #0
+    0.00 :   4046c4: add     x0, x3, w0, sxtw
+    0.00 :   4046c8: add     x0, x4, x0, lsl #3
+    0.00 :   4046cc: bl      401210 <memset@plt>
+    0.00 :   4046d0: ldr     x0, [sp, #288]
+    0.00 :   4046d4: cbz     x0, 404468 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x398>
+    0.00 :   4046d8: ldr     x1, [sp, #304]
+    0.00 :   4046dc: sub     x1, x1, x0
+    0.00 :   4046e0: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   4046e4: b       404468 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x398>
+    0.00 :   4046e8: mov     x0, x24
+    0.00 :   4046ec: ldp     x19, x20, [sp, #16]
+    0.00 :   4046f0: ldp     x21, x22, [sp, #32]
+    0.00 :   4046f4: ldp     x23, x24, [sp, #48]
+    0.00 :   4046f8: ldp     x25, x26, [sp, #64]
+    0.00 :   4046fc: ldp     x27, x28, [sp, #80]
+    0.00 :   404700: ldp     d8, d9, [sp, #96]
+    0.00 :   404704: ldp     d10, d11, [sp, #112]
+    0.00 :   404708: ldp     x29, x30, [sp], #384
+    0.00 :   40470c: ret
+    0.00 :   404710: ldp     x1, x0, [sp, #288]
+    0.00 :   404714: fneg    d0, d8
+    0.00 :   404718: ldr     d1, [x1]
+    0.00 :   40471c: sub     x27, x0, x1
+    0.00 :   404720: str     x27, [sp, #192]
+    0.00 :   404724: stp     xzr, xzr, [sp, #312]
+    0.00 :   404728: fcmpe   d1, #0.0
+    0.00 :   40472c: str     xzr, [sp, #328]
+    0.00 :   404730: fcsel   d8, d8, d0, ge  // ge = tcont
+    0.00 :   404734: cbz     x27, 4047bc <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6ec>
+    0.00 :   404738: mov     x0, #0x7ffffffffffffff8         // #9223372036854775800
+    0.00 :   40473c: cmp     x27, x0
+    0.00 :   404740: b.hi    40502c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf5c>  // b.pmore
+    0.00 :   404744: mov     x0, x27
+    0.00 :   404748: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   40474c: mov     x3, x0
+    0.00 :   404750: add     x27, x0, x27
+    0.00 :   404754: ldp     x1, x0, [sp, #288]
+    0.00 :   404758: stp     x3, x3, [sp, #312]
+    0.00 :   40475c: str     x27, [sp, #328]
+    0.00 :   404760: sub     x2, x0, x1
+    0.00 :   404764: cmp     x1, x0
+    0.00 :   404768: b.ne    4047d4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x704>  // b.any
+    0.00 :   40476c: ldr     d0, [x3]
+    0.00 :   404770: add     x2, x3, x2
+    0.00 :   404774: str     x2, [sp, #320]
+    0.00 :   404778: fadd    d0, d8, d0
+    0.00 :   40477c: str     d0, [x3]
+    0.00 :   404780: cmp     x2, x3
+    0.00 :   404784: b.eq    4047ac <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6dc>  // b.none
+    0.00 :   404788: movi    d8, #0x0
+    0.00 :   40478c: add     x1, x3, #0x8
+    0.00 :   404790: b       404798 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6c8>
+    0.00 :   404794: ldr     d0, [x1], #8
+    0.01 :   404798: fmadd   d8, d0, d0, d8
+    0.01 :   40479c: cmp     x2, x1
+    0.00 :   4047a0: b.ne    404794 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6c4>  // b.any
+    0.00 :   4047a4: fcmpe   d8, d10
+    0.00 :   4047a8: b.gt    404800 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x730>
+    0.00 :   4047ac: ldr     x1, [sp, #192]
+    0.00 :   4047b0: mov     x0, x3
+    0.00 :   4047b4: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   4047b8: b       40468c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5bc>
+    0.00 :   4047bc: stp     xzr, xzr, [sp, #312]
+    0.00 :   4047c0: mov     x2, #0x0                        // #0
+    0.00 :   4047c4: mov     x3, #0x0                        // #0
+    0.00 :   4047c8: str     xzr, [sp, #328]
+    0.00 :   4047cc: cmp     x0, x1
+    0.00 :   4047d0: b.eq    405008 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf38>  // b.none
+    0.00 :   4047d4: mov     x0, x3
+    0.00 :   4047d8: str     x2, [sp, #200]
+    0.00 :   4047dc: bl      4012d0 <memmove@plt>
+    0.00 :   4047e0: mov     x3, x0
+    0.00 :   4047e4: ldr     x2, [sp, #200]
+    0.00 :   4047e8: b       40476c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x69c>
+    0.00 :   4047ec: mov     x3, #0x0                        // #0
+    0.00 :   4047f0: b       40414c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x7c>
+    0.00 :   4047f4: mov     x20, #0x0                       // #0
+    0.00 :   4047f8: mov     x19, #0x0                       // #0
+    0.00 :   4047fc: b       4041a8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xd8>
+    0.00 :   404800: stp     xzr, xzr, [sp, #336]
+    0.00 :   404804: fdiv    d8, d11, d8
+    0.00 :   404808: str     xzr, [sp, #352]
+    0.00 :   40480c: cbz     x28, 404d6c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xc9c>
+    0.00 :   404810: mov     x0, x26
+    0.00 :   404814: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404818: add     x27, x0, x26
+    0.00 :   40481c: str     x0, [sp, #336]
+    0.00 :   404820: str     x27, [sp, #352]
+    0.00 :   404824: cmp     x27, x0
+    0.00 :   404828: b.eq    404838 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x768>  // b.none
+    0.00 :   40482c: mov     x2, x26
+    0.00 :   404830: mov     w1, #0x0                        // #0
+    0.00 :   404834: bl      401210 <memset@plt>
+    0.00 :   404838: str     x27, [sp, #344]
+    0.00 :   40483c: cmp     w19, #0x0
+    0.00 :   404840: b.le    404da0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xcd0>
+    0.00 :   404844: ldp     w11, w0, [sp, #132]
+    0.00 :   404848: add     x7, sp, #0x168
+    0.00 :   40484c: ldr     x5, [sp, #336]
+    0.00 :   404850: and     w8, w0, #0xfffffffe
+    0.00 :   404854: ldr     x4, [sp, #312]
+    0.00 :   404858: add     w8, w8, #0x2
+    0.00 :   40485c: add     w9, w19, w11
+    0.00 :   404860: mov     x10, x5
+    0.00 :   404864: mov     x12, #0x0                       // #0
+    0.00 :   404868: ldr     w6, [x24, #4]
+    0.00 :   40486c: ldr     x0, [x25]
+    0.00 :   404870: movi    v0.2d, #0x0
+    0.00 :   404874: madd    w6, w11, w6, w23
+    0.00 :   404878: add     x6, x0, w6, sxtw #3
+    0.00 :   40487c: cmp     w20, #0x1
+    0.00 :   404880: b.le    404f70 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xea0>
+    0.00 :   404884: mov     x3, x6
+    0.00 :   404888: mov     x2, x4
+    0.00 :   40488c: sxtw    x0, w8
+    0.00 :   404890: mov     w1, #0x0                        // #0
+    0.00 :   404894: nop
+    0.34 :   404898: ldr     q2, [x3], #16
+    0.71 :   40489c: add     w1, w1, #0x2
+    5.76 :   4048a0: ldr     q1, [x2], #16
+    0.73 :   4048a4: fmla    v0.2d, v2.2d, v1.2d
+    0.42 :   4048a8: cmp     w1, w8
+    0.00 :   4048ac: b.ne    404898 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x7c8>  // b.any
+    0.00 :   4048b0: str     q0, [x7]
+    0.00 :   4048b4: ldp     d0, d1, [sp, #360]
+    0.00 :   4048b8: fadd    d0, d0, d1
+    0.01 :   4048bc: cmp     w20, w0
+    0.22 :   4048c0: b.le    4048e0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x810>
+    0.00 :   4048c4: nop
+    0.00 :   4048c8: ldr     d2, [x6, x0, lsl #3]
+    0.00 :   4048cc: ldr     d1, [x4, x0, lsl #3]
+    0.00 :   4048d0: add     x0, x0, #0x1
+    0.00 :   4048d4: fmadd   d0, d2, d1, d0
+    0.00 :   4048d8: cmp     w20, w0
+    0.00 :   4048dc: b.gt    4048c8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x7f8>
+    0.00 :   4048e0: add     w11, w11, #0x1
+    0.00 :   4048e4: str     d0, [x5, x12]
+    0.00 :   4048e8: add     x12, x12, #0x8
+    0.00 :   4048ec: cmp     w9, w11
+    0.00 :   4048f0: b.ne    404868 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x798>  // b.any
+    0.00 :   4048f4: ldp     w7, w0, [sp, #132]
+    0.00 :   4048f8: mov     x8, #0x0                        // #0
+    0.00 :   4048fc: and     w3, w0, #0xfffffffe
+    0.00 :   404900: add     w3, w3, #0x2
+    0.00 :   404904: nop
+    0.00 :   404908: ldr     w5, [x24, #4]
+    0.01 :   40490c: ldr     d3, [x10, x8]
+    0.07 :   404910: ldr     x0, [x25]
+    0.00 :   404914: fmul    d3, d8, d3
+    0.00 :   404918: madd    w5, w7, w5, w23
+    0.00 :   40491c: add     x5, x0, w5, sxtw #3
+    0.00 :   404920: dup     v2.2d, v3.d[0]
+    0.00 :   404924: cmp     w20, #0x1
+    0.00 :   404928: b.le    404f68 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe98>
+    0.00 :   40492c: mov     x1, x5
+    0.00 :   404930: mov     x2, x4
+    0.00 :   404934: sxtw    x6, w3
+    0.00 :   404938: mov     w0, #0x0                        // #0
+    0.00 :   40493c: nop
+    3.02 :   404940: ldr     q1, [x2], #16
+    0.00 :   404944: add     w0, w0, #0x2
+    0.27 :   404948: ldr     q0, [x1]
+    0.15 :   40494c: fmls    v0.2d, v2.2d, v1.2d
+    4.08 :   404950: str     q0, [x1], #16
+    0.27 :   404954: cmp     w0, w3
+    0.00 :   404958: b.ne    404940 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x870>  // b.any
+    0.02 :   40495c: cmp     w20, w6
+    0.00 :   404960: b.le    404974 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x8a4>
+    0.00 :   404964: ldr     d1, [x4, x6, lsl #3]
+    0.01 :   404968: ldr     d0, [x5, x6, lsl #3]
+    0.00 :   40496c: fmsub   d0, d3, d1, d0
+    0.00 :   404970: str     d0, [x5, x6, lsl #3]
+    0.00 :   404974: add     w7, w7, #0x1
+    0.00 :   404978: add     x8, x8, #0x8
+    0.00 :   40497c: cmp     w7, w9
+    0.00 :   404980: b.eq    404da0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xcd0>  // b.none
+    0.00 :   404984: ldr     x4, [sp, #312]
+    0.00 :   404988: ldr     x10, [sp, #336]
+    0.00 :   40498c: b       404908 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x838>
+    0.00 :   404990: ldr     w1, [sp, #132]
+    0.00 :   404994: fdiv    d8, d11, d8
+    0.00 :   404998: ldr     w0, [sp, #160]
+    0.00 :   40499c: sub     w27, w0, w1
+    0.00 :   4049a0: mov     x1, #0xfffffffffffffff          // #1152921504606846975
+    0.00 :   4049a4: sxtw    x0, w27
+    0.00 :   4049a8: cmp     x0, x1
+    0.00 :   4049ac: b.hi    405034 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf64>  // b.pmore
+    0.00 :   4049b0: stp     xzr, xzr, [sp, #312]
+    0.00 :   4049b4: lsl     x23, x0, #3
+    0.00 :   4049b8: str     xzr, [sp, #328]
+    0.00 :   4049bc: cbz     x0, 404d7c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xcac>
+    0.00 :   4049c0: mov     x0, x23
+    0.00 :   4049c4: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   4049c8: add     x3, x0, x23
+    0.00 :   4049cc: str     x0, [sp, #312]
+    0.00 :   4049d0: str     x3, [sp, #328]
+    0.00 :   4049d4: cmp     x3, x0
+    0.00 :   4049d8: b.eq    4049f0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x920>  // b.none
+    0.00 :   4049dc: mov     x2, x23
+    0.00 :   4049e0: mov     w1, #0x0                        // #0
+    0.00 :   4049e4: str     x3, [sp, #192]
+    0.00 :   4049e8: bl      401210 <memset@plt>
+    0.00 :   4049ec: ldr     x3, [sp, #192]
+    0.00 :   4049f0: str     x3, [sp, #320]
+    0.00 :   4049f4: stp     xzr, xzr, [sp, #336]
+    0.00 :   4049f8: str     xzr, [sp, #352]
+    0.00 :   4049fc: cbz     x28, 404fe4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf14>
+    0.00 :   404a00: mov     x0, x26
+    0.00 :   404a04: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404a08: add     x23, x0, x26
+    0.00 :   404a0c: str     x0, [sp, #336]
+    0.00 :   404a10: str     x23, [sp, #352]
+    0.00 :   404a14: cmp     x23, x0
+    0.00 :   404a18: b.eq    404a28 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x958>  // b.none
+    0.00 :   404a1c: mov     x2, x26
+    0.00 :   404a20: mov     w1, #0x0                        // #0
+    0.00 :   404a24: bl      401210 <memset@plt>
+    0.00 :   404a28: str     x23, [sp, #344]
+    0.00 :   404a2c: cmp     w27, #0x0
+    0.00 :   404a30: b.le    404b1c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa4c>
+    0.00 :   404a34: sub     w8, w19, #0x2
+    0.00 :   404a38: ldr     w9, [sp, #132]
+    0.00 :   404a3c: and     w8, w8, #0xfffffffe
+    0.00 :   404a40: ldr     w12, [sp, #152]
+    0.00 :   404a44: ldr     w11, [sp, #160]
+    0.00 :   404a48: add     x7, sp, #0x168
+    0.00 :   404a4c: ldr     x2, [sp, #288]
+    0.00 :   404a50: add     w8, w8, #0x2
+    0.00 :   404a54: ldr     x4, [sp, #312]
+    0.00 :   404a58: mov     x10, #0x0                       // #0
+    0.00 :   404a5c: ldr     x5, [sp, #336]
+    0.00 :   404a60: cmp     w19, #0x0
+    0.00 :   404a64: b.le    404fd0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf00>
+    0.00 :   404a68: ldr     w0, [x24, #4]
+    0.00 :   404a6c: sxtw    x6, w9
+    0.00 :   404a70: ldr     x13, [x25]
+    0.00 :   404a74: sbfiz   x3, x0, #3, #32
+    0.00 :   404a78: mul     w1, w0, w12
+    0.00 :   404a7c: mov     x0, #0x0                        // #0
+    0.00 :   404a80: add     x1, x6, w1, sxtw
+    0.00 :   404a84: add     x1, x13, x1, lsl #3
+    0.42 :   404a88: ldr     d0, [x1]
+    0.48 :   404a8c: add     x1, x1, x3
+   10.15 :   404a90: str     d0, [x5, x0, lsl #3]
+    0.05 :   404a94: add     x0, x0, #0x1
+    0.00 :   404a98: cmp     w19, w0
+    0.00 :   404a9c: b.gt    404a88 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x9b8>
+    0.00 :   404aa0: cmp     w19, #0x1
+    0.00 :   404aa4: b.le    404fd0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf00>
+    0.00 :   404aa8: movi    v0.2d, #0x0
+    0.00 :   404aac: mov     x6, x2
+    0.00 :   404ab0: mov     x3, x5
+    0.00 :   404ab4: sxtw    x0, w8
+    0.00 :   404ab8: mov     w1, #0x0                        // #0
+    0.00 :   404abc: nop
+    1.28 :   404ac0: ldr     q2, [x6], #16
+    0.67 :   404ac4: add     w1, w1, #0x2
+    2.46 :   404ac8: ldr     q1, [x3], #16
+    1.06 :   404acc: fmla    v0.2d, v2.2d, v1.2d
+    0.79 :   404ad0: cmp     w8, w1
+    0.00 :   404ad4: b.ne    404ac0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x9f0>  // b.any
+    0.00 :   404ad8: str     q0, [x7]
+    0.06 :   404adc: ldp     d0, d1, [sp, #360]
+    0.24 :   404ae0: fadd    d0, d0, d1
+    0.00 :   404ae4: cmp     w0, w19
+    0.00 :   404ae8: b.ge    404b08 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa38>  // b.tcont
+    0.00 :   404aec: nop
+    0.00 :   404af0: ldr     d2, [x2, x0, lsl #3]
+    0.00 :   404af4: ldr     d1, [x5, x0, lsl #3]
+    0.00 :   404af8: add     x0, x0, #0x1
+    0.00 :   404afc: fmadd   d0, d2, d1, d0
+    0.00 :   404b00: cmp     w19, w0
+    0.00 :   404b04: b.gt    404af0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa20>
+    0.00 :   404b08: add     w9, w9, #0x1
+    0.00 :   404b0c: str     d0, [x4, x10]
+    0.00 :   404b10: add     x10, x10, #0x8
+    0.00 :   404b14: cmp     w11, w9
+    0.00 :   404b18: b.ne    404a60 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x990>  // b.any
+    0.00 :   404b1c: ldr     w6, [sp, #132]
+    0.00 :   404b20: mov     x7, #0x0                        // #0
+    0.00 :   404b24: add     w9, w19, w6
+    0.00 :   404b28: cmp     w19, #0x0
+    0.00 :   404b2c: b.le    404bc4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xaf4>
+    0.00 :   404b30: sub     w3, w20, #0x1
+    0.00 :   404b34: ldr     w10, [sp, #152]
+    0.00 :   404b38: and     w3, w3, #0xfffffffe
+    0.00 :   404b3c: add     w3, w3, #0x2
+    0.00 :   404b40: ldr     x1, [sp, #288]
+    0.01 :   404b44: ldr     w4, [x24, #4]
+    0.00 :   404b48: ldr     x0, [x25]
+    0.00 :   404b4c: ldr     d3, [x1, x7]
+    0.00 :   404b50: madd    w4, w6, w4, w10
+    0.01 :   404b54: ldr     x8, [sp, #312]
+    0.00 :   404b58: fmul    d3, d8, d3
+    0.00 :   404b5c: add     x4, x0, w4, sxtw #3
+    0.00 :   404b60: dup     v2.2d, v3.d[0]
+    0.00 :   404b64: cmp     w27, #0x1
+    0.00 :   404b68: b.le    404fc8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xef8>
+    0.00 :   404b6c: mov     x1, x4
+    0.00 :   404b70: mov     x2, x8
+    0.00 :   404b74: sxtw    x5, w3
+    0.00 :   404b78: mov     w0, #0x0                        // #0
+    0.00 :   404b7c: nop
+    4.23 :   404b80: ldr     q1, [x2], #16
+    0.00 :   404b84: add     w0, w0, #0x2
+    0.36 :   404b88: ldr     q0, [x1]
+    0.12 :   404b8c: fmls    v0.2d, v2.2d, v1.2d
+    4.32 :   404b90: str     q0, [x1], #16
+    0.40 :   404b94: cmp     w3, w0
+    0.00 :   404b98: b.ne    404b80 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xab0>  // b.any
+    0.09 :   404b9c: cmp     w27, w5
+    0.00 :   404ba0: b.le    404bb4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xae4>
+    0.00 :   404ba4: ldr     d1, [x8, x5, lsl #3]
+    0.00 :   404ba8: ldr     d0, [x4, x5, lsl #3]
+    0.00 :   404bac: fmsub   d0, d3, d1, d0
+    0.00 :   404bb0: str     d0, [x4, x5, lsl #3]
+    0.00 :   404bb4: add     w6, w6, #0x1
+    0.00 :   404bb8: add     x7, x7, #0x8
+    0.00 :   404bbc: cmp     w9, w6
+    0.00 :   404bc0: b.ne    404b40 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa70>  // b.any
+    0.00 :   404bc4: ldr     x0, [sp, #184]
+    0.00 :   404bc8: stp     xzr, xzr, [sp, #360]
+    0.00 :   404bcc: str     xzr, [sp, #376]
+    0.00 :   404bd0: cbz     x0, 404f8c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xebc>
+    0.00 :   404bd4: ldr     x27, [sp, #232]
+    0.00 :   404bd8: mov     x0, x27
+    0.00 :   404bdc: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404be0: mov     x2, x27
+    0.00 :   404be4: add     x27, x0, x27
+    0.00 :   404be8: str     x0, [sp, #360]
+    0.00 :   404bec: mov     x23, x0
+    0.00 :   404bf0: str     x27, [sp, #376]
+    0.00 :   404bf4: cmp     x27, x0
+    0.00 :   404bf8: b.eq    404c04 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xb34>  // b.none
+    0.00 :   404bfc: mov     w1, #0x0                        // #0
+    0.00 :   404c00: bl      401210 <memset@plt>
+    0.00 :   404c04: str     x27, [sp, #368]
+    0.00 :   404c08: cmp     w21, #0x0
+    0.00 :   404c0c: b.le    404f80 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xeb0>
+    0.00 :   404c10: ldr     x0, [sp, #176]
+    0.00 :   404c14: sub     w6, w19, #0x2
+    0.00 :   404c18: and     w6, w6, #0xfffffffe
+    0.00 :   404c1c: ldr     w11, [sp, #152]
+    0.00 :   404c20: ldr     x12, [sp, #216]
+    0.00 :   404c24: add     x10, sp, #0xf8
+    0.00 :   404c28: ldr     w7, [x0, #4]
+    0.00 :   404c2c: add     w6, w6, #0x2
+    0.00 :   404c30: ldr     x2, [sp, #288]
+    0.00 :   404c34: mov     x8, #0x0                        // #0
+    0.00 :   404c38: ldr     x9, [sp, #360]
+    0.00 :   404c3c: nop
+    0.00 :   404c40: madd    w5, w7, w8, w11
+    0.00 :   404c44: ldr     x0, [x12]
+    0.00 :   404c48: movi    v0.2d, #0x0
+    0.00 :   404c4c: add     x5, x0, w5, sxtw #3
+    0.00 :   404c50: cmp     w19, #0x1
+    0.01 :   404c54: b.le    404fdc <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf0c>
+    0.00 :   404c58: mov     x4, x5
+    0.00 :   404c5c: mov     x3, x2
+    0.00 :   404c60: sxtw    x0, w6
+    0.00 :   404c64: mov     w1, #0x0                        // #0
+    0.39 :   404c68: ldr     q2, [x4], #16
+    1.46 :   404c6c: add     w1, w1, #0x2
+   10.97 :   404c70: ldr     q1, [x3], #16
+    0.67 :   404c74: fmla    v0.2d, v2.2d, v1.2d
+    0.39 :   404c78: cmp     w1, w6
+    0.00 :   404c7c: b.ne    404c68 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xb98>  // b.any
+    0.00 :   404c80: str     q0, [x10]
+    0.00 :   404c84: ldp     d0, d1, [sp, #248]
+    0.02 :   404c88: fadd    d0, d0, d1
+    0.01 :   404c8c: cmp     w0, w19
+    0.00 :   404c90: b.ge    404cb0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xbe0>  // b.tcont
+    0.14 :   404c94: nop
+    0.00 :   404c98: ldr     d2, [x5, x0, lsl #3]
+    0.00 :   404c9c: ldr     d1, [x2, x0, lsl #3]
+    0.00 :   404ca0: add     x0, x0, #0x1
+    0.00 :   404ca4: fmadd   d0, d2, d1, d0
+    0.00 :   404ca8: cmp     w19, w0
+    0.00 :   404cac: b.gt    404c98 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xbc8>
+    0.18 :   404cb0: str     d0, [x9, x8, lsl #3]
+    0.00 :   404cb4: add     x8, x8, #0x1
+    0.00 :   404cb8: mov     x23, x9
+    0.00 :   404cbc: cmp     w21, w8
+    0.00 :   404cc0: b.gt    404c40 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xb70>
+    0.00 :   404cc4: sub     w4, w19, #0x2
+    0.00 :   404cc8: mov     w6, w7
+    0.00 :   404ccc: and     w4, w4, #0xfffffffe
+    0.00 :   404cd0: ldr     w7, [sp, #152]
+    0.00 :   404cd4: ldr     x9, [sp, #176]
+    0.00 :   404cd8: add     w4, w4, #0x2
+    0.00 :   404cdc: ldr     x8, [sp, #216]
+    0.00 :   404ce0: mov     x5, #0x0                        // #0
+    0.00 :   404ce4: nop
+    0.00 :   404ce8: ldr     d3, [x23, x5, lsl #3]
+    0.00 :   404cec: madd    w6, w6, w5, w7
+    0.01 :   404cf0: ldr     x1, [x8]
+    0.00 :   404cf4: mov     x3, x2
+    0.00 :   404cf8: fmul    d3, d8, d3
+    0.00 :   404cfc: mov     w0, #0x0                        // #0
+    0.00 :   404d00: add     x6, x1, w6, sxtw #3
+    0.00 :   404d04: mov     x1, x6
+    0.00 :   404d08: dup     v2.2d, v3.d[0]
+    0.00 :   404d0c: cmp     w19, #0x1
+    0.00 :   404d10: b.le    404d38 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xc68>
+    0.00 :   404d14: nop
+    7.64 :   404d18: ldr     q1, [x3], #16
+    0.04 :   404d1c: add     w0, w0, #0x2
+    0.42 :   404d20: ldr     q0, [x1]
+    0.27 :   404d24: fmls    v0.2d, v2.2d, v1.2d
+    6.66 :   404d28: str     q0, [x1], #16
+    0.58 :   404d2c: cmp     w0, w4
+    0.00 :   404d30: b.ne    404d18 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xc48>  // b.any
+    0.09 :   404d34: ldr     x23, [sp, #360]
+    0.00 :   404d38: cmp     w0, w19
+    0.00 :   404d3c: b.ge    404d54 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xc84>  // b.tcont
+    0.00 :   404d40: sxtw    x0, w0
+    0.00 :   404d44: ldr     d1, [x2, x0, lsl #3]
+    0.00 :   404d48: ldr     d0, [x6, x0, lsl #3]
+    0.00 :   404d4c: fmsub   d0, d3, d1, d0
+    0.00 :   404d50: str     d0, [x6, x0, lsl #3]
+    0.03 :   404d54: add     x5, x5, #0x1
+    0.00 :   404d58: cmp     w21, w5
+    0.00 :   404d5c: b.le    404f78 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xea8>
+    0.00 :   404d60: ldr     w6, [x9, #4]
+    0.00 :   404d64: ldr     x2, [sp, #288]
+    0.00 :   404d68: b       404ce8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xc18>
+    0.00 :   404d6c: mov     x27, #0x0                       // #0
+    0.00 :   404d70: str     xzr, [sp, #336]
+    0.00 :   404d74: str     xzr, [sp, #352]
+    0.00 :   404d78: b       404838 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x768>
+    0.00 :   404d7c: mov     x3, #0x0                        // #0
+    0.00 :   404d80: str     xzr, [sp, #312]
+    0.00 :   404d84: str     xzr, [sp, #328]
+    0.00 :   404d88: b       4049f0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x920>
+    0.00 :   404d8c: ldr     d0, [x23]
+    0.00 :   404d90: str     xzr, [sp, #296]
+    0.00 :   404d94: fadd    d0, d0, d8
+    0.00 :   404d98: str     d0, [x23]
+    0.00 :   404d9c: b       404564 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x494>
+    0.00 :   404da0: ldr     x26, [sp, #224]
+    0.00 :   404da4: stp     xzr, xzr, [sp, #360]
+    0.00 :   404da8: mov     x0, x26
+    0.00 :   404dac: str     xzr, [sp, #376]
+    0.00 :   404db0: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   404db4: mov     x2, x26
+    0.00 :   404db8: mov     w1, #0x0                        // #0
+    0.00 :   404dbc: add     x26, x0, x26
+    0.00 :   404dc0: str     x0, [sp, #360]
+    0.00 :   404dc4: str     x26, [sp, #376]
+    0.00 :   404dc8: bl      401210 <memset@plt>
+    0.00 :   404dcc: ldr     x2, [sp, #168]
+    0.00 :   404dd0: add     x10, sp, #0xf8
+    0.00 :   404dd4: ldr     w0, [sp, #136]
+    0.00 :   404dd8: mov     x1, #0x0                        // #0
+    0.00 :   404ddc: ldr     x9, [sp, #360]
+    0.00 :   404de0: and     w8, w0, #0xfffffffe
+    0.00 :   404de4: ldr     w12, [sp, #160]
+    0.00 :   404de8: add     w8, w8, #0x2
+    0.00 :   404dec: ldr     w11, [x2, #4]
+    0.00 :   404df0: mov     x0, x9
+    0.00 :   404df4: ldr     x13, [sp, #208]
+    0.00 :   404df8: str     x26, [sp, #368]
+    0.00 :   404dfc: ldr     x4, [sp, #312]
+    0.00 :   404e00: madd    w7, w11, w1, w23
+    0.00 :   404e04: ldr     x2, [x13]
+    0.00 :   404e08: movi    v0.2d, #0x0
+    0.00 :   404e0c: add     x7, x2, w7, sxtw #3
+    0.00 :   404e10: cmp     w20, #0x1
+    0.00 :   404e14: b.le    404f60 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe90>
+    0.00 :   404e18: mov     x6, x7
+    0.00 :   404e1c: mov     x5, x4
+    0.00 :   404e20: sxtw    x2, w8
+    0.00 :   404e24: mov     w3, #0x0                        // #0
+    0.30 :   404e28: ldr     q2, [x6], #16
+    1.40 :   404e2c: add     w3, w3, #0x2
+    8.60 :   404e30: ldr     q1, [x5], #16
+    0.78 :   404e34: fmla    v0.2d, v2.2d, v1.2d
+    0.99 :   404e38: cmp     w3, w8
+    0.00 :   404e3c: b.ne    404e28 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xd58>  // b.any
+    0.00 :   404e40: str     q0, [x10]
+    0.00 :   404e44: ldp     d0, d1, [sp, #248]
+    0.07 :   404e48: fadd    d0, d0, d1
+    0.03 :   404e4c: cmp     w20, w2
+    0.00 :   404e50: b.le    404e70 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xda0>
+    0.15 :   404e54: nop
+    0.00 :   404e58: ldr     d2, [x7, x2, lsl #3]
+    0.00 :   404e5c: ldr     d1, [x4, x2, lsl #3]
+    0.00 :   404e60: add     x2, x2, #0x1
+    0.00 :   404e64: fmadd   d0, d2, d1, d0
+    0.00 :   404e68: cmp     w20, w2
+    0.00 :   404e6c: b.gt    404e58 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xd88>
+    0.22 :   404e70: str     d0, [x9, x1, lsl #3]
+    0.00 :   404e74: add     x1, x1, #0x1
+    0.00 :   404e78: cmp     w12, w1
+    0.00 :   404e7c: b.gt    404e00 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xd30>
+    0.00 :   404e80: ldr     w1, [sp, #136]
+    0.00 :   404e84: mov     w7, w11
+    0.00 :   404e88: ldr     w8, [sp, #160]
+    0.00 :   404e8c: and     w6, w1, #0xfffffffe
+    0.00 :   404e90: mov     x1, #0x0                        // #0
+    0.00 :   404e94: ldr     x10, [sp, #168]
+    0.00 :   404e98: add     w6, w6, #0x2
+    0.00 :   404e9c: ldr     x9, [sp, #208]
+    0.00 :   404ea0: madd    w7, w7, w1, w23
+    0.00 :   404ea4: ldr     d3, [x0, x1, lsl #3]
+    0.00 :   404ea8: mov     x5, x4
+    0.03 :   404eac: ldr     x3, [x9]
+    0.00 :   404eb0: mov     w2, #0x0                        // #0
+    0.00 :   404eb4: fmul    d3, d8, d3
+    0.00 :   404eb8: add     x7, x3, w7, sxtw #3
+    0.00 :   404ebc: mov     x3, x7
+    0.00 :   404ec0: dup     v2.2d, v3.d[0]
+    0.00 :   404ec4: cmp     w20, #0x1
+    0.00 :   404ec8: b.le    404ef0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe20>
+    0.02 :   404ecc: nop
+    6.05 :   404ed0: ldr     q1, [x5], #16
+    0.00 :   404ed4: add     w2, w2, #0x2
+    0.55 :   404ed8: ldr     q0, [x3]
+    0.25 :   404edc: fmls    v0.2d, v2.2d, v1.2d
+    6.31 :   404ee0: str     q0, [x3], #16
+    0.42 :   404ee4: cmp     w2, w6
+    0.01 :   404ee8: b.ne    404ed0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe00>  // b.any
+    0.04 :   404eec: ldr     x0, [sp, #360]
+    0.00 :   404ef0: cmp     w20, w2
+    0.00 :   404ef4: b.le    404f0c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe3c>
+    0.00 :   404ef8: sxtw    x2, w2
+    0.00 :   404efc: ldr     d1, [x4, x2, lsl #3]
+    0.00 :   404f00: ldr     d0, [x7, x2, lsl #3]
+    0.00 :   404f04: fmsub   d0, d3, d1, d0
+    0.00 :   404f08: str     d0, [x7, x2, lsl #3]
+    0.02 :   404f0c: add     x1, x1, #0x1
+    0.00 :   404f10: cmp     w8, w1
+    0.00 :   404f14: b.le    404f24 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe54>
+    0.00 :   404f18: ldr     w7, [x10, #4]
+    0.00 :   404f1c: ldr     x4, [sp, #312]
+    0.00 :   404f20: b       404ea0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xdd0>
+    0.00 :   404f24: cbz     x0, 404f34 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe64>
+    0.00 :   404f28: ldr     x1, [sp, #376]
+    0.00 :   404f2c: sub     x1, x1, x0
+    0.00 :   404f30: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404f34: ldr     x0, [sp, #336]
+    0.00 :   404f38: cbz     x0, 404f48 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xe78>
+    0.00 :   404f3c: ldr     x1, [sp, #352]
+    0.00 :   404f40: sub     x1, x1, x0
+    0.00 :   404f44: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404f48: ldr     x3, [sp, #312]
+    0.00 :   404f4c: cbz     x3, 40468c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5bc>
+    0.00 :   404f50: ldr     x0, [sp, #328]
+    0.00 :   404f54: sub     x0, x0, x3
+    0.00 :   404f58: str     x0, [sp, #192]
+    0.00 :   404f5c: b       4047ac <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6dc>
+    0.00 :   404f60: mov     x2, #0x0                        // #0
+    0.00 :   404f64: b       404e40 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xd70>
+    0.00 :   404f68: mov     x6, #0x0                        // #0
+    0.00 :   404f6c: b       40495c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x88c>
+    0.00 :   404f70: mov     x0, #0x0                        // #0
+    0.00 :   404f74: b       4048b0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x7e0>
+    0.00 :   404f78: ldr     x27, [sp, #376]
+    0.00 :   404f7c: cbz     x23, 404f8c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xebc>
+    0.00 :   404f80: sub     x1, x27, x23
+    0.00 :   404f84: mov     x0, x23
+    0.00 :   404f88: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404f8c: ldr     x0, [sp, #336]
+    0.00 :   404f90: cbz     x0, 404fa0 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xed0>
+    0.00 :   404f94: ldr     x1, [sp, #352]
+    0.00 :   404f98: sub     x1, x1, x0
+    0.00 :   404f9c: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404fa0: ldr     x0, [sp, #312]
+    0.00 :   404fa4: cbz     x0, 404fb4 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xee4>
+    0.00 :   404fa8: ldr     x1, [sp, #328]
+    0.00 :   404fac: sub     x1, x1, x0
+    0.00 :   404fb0: bl      401290 <operator delete(void*, unsigned long)@plt>
+    0.00 :   404fb4: ldr     x3, [sp, #288]
+    0.00 :   404fb8: cbz     x3, 40441c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x34c>
+    0.00 :   404fbc: ldr     x27, [sp, #304]
+    0.00 :   404fc0: sub     x27, x27, x3
+    0.00 :   404fc4: b       404564 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x494>
+    0.00 :   404fc8: mov     x5, #0x0                        // #0
+    0.00 :   404fcc: b       404b9c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xacc>
+    0.00 :   404fd0: movi    v0.2d, #0x0
+    0.00 :   404fd4: mov     x0, #0x0                        // #0
+    0.00 :   404fd8: b       404ad8 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xa08>
+    0.00 :   404fdc: mov     x0, #0x0                        // #0
+    0.00 :   404fe0: b       404c80 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xbb0>
+    0.00 :   404fe4: mov     x23, #0x0                       // #0
+    0.00 :   404fe8: str     xzr, [sp, #336]
+    0.00 :   404fec: str     xzr, [sp, #352]
+    0.00 :   404ff0: b       404a28 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x958>
+    0.00 :   404ff4: str     x3, [sp, #296]
+    0.00 :   404ff8: cmp     w20, #0x0
+    0.00 :   404ffc: b.gt    404604 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x534>
+    0.00 :   405000: movi    d0, #0x0
+    0.00 :   405004: b       404680 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x5b0>
+    0.00 :   405008: ldr     d0, [x27]
+    0.00 :   40500c: str     xzr, [sp, #320]
+    0.00 :   405010: fadd    d0, d0, d8
+    0.00 :   405014: str     d0, [x27]
+    0.00 :   405018: b       4047ac <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0x6dc>
+    0.00 :   40501c: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   405020: add     x0, x0, #0x150
+    0.00 :   405024: bl      401200 <std::__throw_length_error(char const*)@plt>
+    0.00 :   405028: bl      4011d0 <std::__throw_bad_alloc()@plt>
+    0.00 :   40502c: bl      4011d0 <std::__throw_bad_alloc()@plt>
+    0.00 :   405030: bl      4011d0 <std::__throw_bad_alloc()@plt>
+    0.00 :   405034: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   405038: add     x0, x0, #0x150
+    0.00 :   40503c: bl      401200 <std::__throw_length_error(char const*)@plt>
+    0.00 :   405040: mov     x0, #0x10                       // #16
+    0.00 :   405044: bl      4011f0 <__cxa_allocate_exception@plt>
+    0.00 :   405048: adrp    x1, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   40504c: mov     x19, x0
+    0.00 :   405050: add     x1, x1, #0x520
+    0.00 :   405054: bl      4013d0 <std::invalid_argument::invalid_argument(char const*)@plt>
+    0.00 :   405058: adrp    x2, 401000 <__abi_tag+0xd88>
+    0.00 :   40505c: adrp    x1, 41f000 <__FRAME_END__+0x191cc>
+    0.00 :   405060: mov     x0, x19
+    0.00 :   405064: add     x2, x2, #0x360
+    0.00 :   405068: add     x1, x1, #0xda0
+    0.00 :   40506c: stp     x23, x24, [sp, #48]
+    0.00 :   405070: stp     x25, x26, [sp, #64]
+    0.00 :   405074: bl      401380 <__cxa_throw@plt>
+    0.00 :   405078: mov     x19, x0
+    0.00 :   40507c: add     x0, sp, #0x150
+    0.00 :   405080: bl      402540 <std::_Vector_base<double, std::allocator<double> >::~_Vector_base()>
+    0.00 :   405084: add     x0, sp, #0x138
+    0.00 :   405088: bl      402540 <std::_Vector_base<double, std::allocator<double> >::~_Vector_base()>
+    0.00 :   40508c: add     x0, sp, #0x120
+    0.00 :   405090: bl      402540 <std::_Vector_base<double, std::allocator<double> >::~_Vector_base()>
+    0.00 :   405094: add     x0, sp, #0x108
+    0.00 :   405098: bl      402540 <std::_Vector_base<double, std::allocator<double> >::~_Vector_base()>
+    0.00 :   40509c: mov     x0, x25
+    0.00 :   4050a0: bl      402540 <std::_Vector_base<double, std::allocator<double> >::~_Vector_base()>
+    0.00 :   4050a4: mov     x0, x19
+    0.00 :   4050a8: bl      4013a0 <_Unwind_Resume@plt>
+    0.00 :   4050ac: mov     x19, x0
+    0.00 :   4050b0: b       405084 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfb4>
+    0.00 :   4050b4: mov     x19, x0
+    0.00 :   4050b8: b       40508c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfbc>
+    0.00 :   4050bc: mov     x19, x0
+    0.00 :   4050c0: b       405084 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfb4>
+    0.00 :   4050c4: b       405078 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfa8>
+    0.00 :   4050c8: mov     x1, x0
+    0.00 :   4050cc: mov     x0, x19
+    0.00 :   4050d0: mov     x19, x1
+    0.00 :   4050d4: stp     x23, x24, [sp, #48]
+    0.00 :   4050d8: stp     x25, x26, [sp, #64]
+    0.00 :   4050dc: bl      401240 <__cxa_free_exception@plt>
+    0.00 :   4050e0: mov     x0, x19
+    0.00 :   4050e4: bl      4013a0 <_Unwind_Resume@plt>
+    0.00 :   4050e8: mov     x19, x0
+    0.00 :   4050ec: b       405094 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfc4>
+    0.00 :   4050f0: mov     x19, x0
+    0.00 :   4050f4: b       40508c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfbc>
+    0.00 :   4050f8: mov     x19, x0
+    0.00 :   4050fc: b       40509c <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xfcc>

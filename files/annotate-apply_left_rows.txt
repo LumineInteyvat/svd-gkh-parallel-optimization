@@ -1,0 +1,57 @@
+ Percent |	Source code & Disassembly of main for cycles:u (2372 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :            Disassembly of section .text:
+         :
+         :            0000000000402bd0 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)>:
+         :            (anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double):
+    0.00 :   402bd0: ldr     w4, [x0, #4]
+    0.00 :   402bd4: ldr     x5, [x0, #8]
+    0.00 :   402bd8: and     w0, w4, #0xfffffffe
+    0.00 :   402bdc: dup     v5.2d, v0.d[0]
+    0.00 :   402be0: mul     w1, w1, w4
+    0.00 :   402be4: dup     v6.2d, v1.d[0]
+    0.00 :   402be8: mul     w2, w2, w4
+    0.00 :   402bec: add     x3, x5, w1, sxtw #3
+    0.00 :   402bf0: add     x2, x5, w2, sxtw #3
+    0.00 :   402bf4: cmp     w0, #0x0
+    0.00 :   402bf8: b.le    402c88 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)+0xb8>
+    0.00 :   402bfc: sub     w6, w0, #0x1
+    0.04 :   402c00: add     x5, x3, #0x10
+    0.00 :   402c04: mov     x0, x3
+    0.00 :   402c08: mov     x1, x2
+    0.00 :   402c0c: lsr     w6, w6, #1
+    0.00 :   402c10: add     x5, x5, w6, uxtw #4
+    0.00 :   402c14: nop
+    4.38 :   402c18: ldr     q2, [x1]
+   42.32 :   402c1c: ldr     q4, [x0]
+    2.28 :   402c20: fmul    v3.2d, v2.2d, v6.2d
+    3.16 :   402c24: fmul    v2.2d, v2.2d, v5.2d
+    5.53 :   402c28: fmla    v3.2d, v4.2d, v5.2d
+    6.63 :   402c2c: fmls    v2.2d, v4.2d, v6.2d
+    0.88 :   402c30: str     q3, [x0], #16
+   34.52 :   402c34: str     q2, [x1], #16
+    0.21 :   402c38: cmp     x0, x5
+    0.00 :   402c3c: b.ne    402c18 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)+0x48>  // b.any
+    0.04 :   402c40: add     w1, w6, #0x1
+    0.00 :   402c44: lsl     w1, w1, #1
+    0.00 :   402c48: sxtw    x0, w1
+    0.00 :   402c4c: cmp     w4, w1
+    0.00 :   402c50: b.le    402c84 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)+0xb4>
+    0.00 :   402c54: nop
+    0.00 :   402c58: ldr     d2, [x2, x0, lsl #3]
+    0.00 :   402c5c: ldr     d4, [x3, x0, lsl #3]
+    0.00 :   402c60: fmul    d3, d1, d2
+    0.00 :   402c64: fmul    d2, d0, d2
+    0.00 :   402c68: fmadd   d3, d0, d4, d3
+    0.00 :   402c6c: fmsub   d2, d1, d4, d2
+    0.00 :   402c70: str     d3, [x3, x0, lsl #3]
+    0.00 :   402c74: str     d2, [x2, x0, lsl #3]
+    0.00 :   402c78: add     x0, x0, #0x1
+    0.00 :   402c7c: cmp     w4, w0
+    0.00 :   402c80: b.gt    402c58 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)+0x88>
+    0.00 :   402c84: ret
+    0.00 :   402c88: mov     w1, #0x0                        // #0
+    0.00 :   402c8c: b       402c48 <(anonymous namespace)::apply_left_rows(Matrix&, int, int, double, double)+0x78>

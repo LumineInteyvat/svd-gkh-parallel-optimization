@@ -1,0 +1,169 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 64K of event 'cycles:u'
+# Event count (approx.): 121260823419
+#
+# Children      Self  Command  Shared Object          Symbol                                                                                                                                                                                                                             
+# ........  ........  .......  .....................  ...................................................................................................................................................................................................................................
+#
+   100.00%     0.00%  main     main                   [.] _start
+            |
+            ---_start
+
+   100.00%     0.00%  main     libc.so.6              [.] __libc_start_main
+            |
+            ---__libc_start_main
+               _start
+
+   100.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd0ab000
+            |
+            ---0xffffbd0ab000
+               __libc_start_main
+               _start
+
+   100.00%     0.00%  main     main                   [.] main
+            |
+            ---main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+    99.99%     0.01%  main     main                   [.] run_case
+            |
+            ---run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+    64.39%    64.39%  main     main                   [.] (anonymous namespace)::apply_right_cols
+            |
+            ---(anonymous namespace)::apply_right_cols
+               run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+    12.29%    12.29%  main     main                   [.] Matrix::operator*
+            |
+            ---Matrix::operator*
+               |          
+               |--6.47%--run_case
+               |          main
+               |          0xffffbd0ab000
+               |          __libc_start_main
+               |          _start
+               |          
+                --5.82%--orth_error
+                          run_case
+                          main
+                          0xffffbd0ab000
+                          __libc_start_main
+                          _start
+
+    10.39%    10.39%  main     main                   [.] to_bidiagonal
+            |
+            ---to_bidiagonal
+               run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+     8.90%     8.90%  main     main                   [.] (anonymous namespace)::cleanup_bidiagonal
+            |
+            ---(anonymous namespace)::cleanup_bidiagonal
+               run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+     5.83%     0.00%  main     main                   [.] orth_error
+            |
+            ---orth_error
+               run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+     3.67%     3.67%  main     main                   [.] (anonymous namespace)::apply_left_rows
+            |
+            ---(anonymous namespace)::apply_left_rows
+               run_case
+               main
+               0xffffbd0ab000
+               __libc_start_main
+               _start
+
+     0.26%     0.16%  main     main                   [.] gkh_svd_from_bidiagonal
+     0.08%     0.07%  main     libm.so.6              [.] hypotf32x
+     0.02%     0.02%  main     libm.so.6              [.] __hypot_finite
+     0.02%     0.01%  main     main                   [.] transpose
+     0.02%     0.02%  main     main                   [.] fro_norm
+     0.02%     0.02%  main     libc.so.6              [.] 0x000000000009c188
+     0.02%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11c188
+     0.01%     0.00%  main     libc.so.6              [.] cfree
+     0.01%     0.00%  main     libstdc++.so.6.0.28    [.] operator new
+     0.01%     0.01%  main     main                   [.] hypot@plt
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009c17c
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11c17c
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000008f990
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd10f990
+     0.00%     0.00%  main     main                   [.] std::vector<double, std::allocator<double> >::vector
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009c18c
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11c18c
+     0.00%     0.00%  main     libc.so.6              [.] malloc
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd64
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd64
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000000000091080
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd111080
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd58
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd58
+     0.00%     0.00%  main     libc.so.6              [.] 0x00000000000911dc
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd1111dc
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000008fb64
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd10fb64
+     0.00%     0.00%  main     main                   [.] operator delete@plt
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000008fad0
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd10fad0
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000000000090d18
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd110d18
+     0.00%     0.00%  main     libstdc++.so.6.0.28    [.] operator delete
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd54
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd54
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009008c
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11008c
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009c174
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11c174
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009c184
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11c184
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd38
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd38
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd50
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd50
+     0.00%     0.00%  main     main                   [.] std::mersenne_twister_engine<unsigned long, 64ul, 312ul, 156ul, 31ul, 13043109905998158313ul, 29ul, 6148914691236517205ul, 17ul, 8202884508482404352ul, 37ul, 18444473444759240704ul, 43ul, 6364136223846793005ul>::_M_gen_rand
+     0.00%     0.00%  main     main                   [.] Matrix::random
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd44
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd44
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd34
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd34
+     0.00%     0.00%  main     libc.so.6              [.] 0x000000000009dd68
+     0.00%     0.00%  main     libc.so.6              [.] 0x0000ffffbd11dd68
+     0.00%     0.00%  main     ld-linux-aarch64.so.1  [.] 0x0000000000018a54
+     0.00%     0.00%  main     ld-linux-aarch64.so.1  [.] 0x0000ffffbd58fa54
+     0.00%     0.00%  main     ld-linux-aarch64.so.1  [.] 0x0000ffffbd593dc0
+     0.00%     0.00%  main     ld-linux-aarch64.so.1  [.] 0x000000000001cdc0
+     0.00%     0.00%  main     [unknown]              [k] 0xffffbfa8e8322560
+     0.00%     0.00%  main     [unknown]              [k] 0xffffbfa8e911c878
+     0.00%     0.00%  main     [unknown]              [k] 0xffffbfa8e911c038
+
+
+#
+# (Tip: To count events in every 1000 msec: perf stat -I 1000)
+#

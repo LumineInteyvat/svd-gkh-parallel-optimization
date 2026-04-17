@@ -1,0 +1,121 @@
+ Percent |	Source code & Disassembly of main for cycles:u (7894 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :            Disassembly of section .text:
+         :
+         :            00000000004022a0 <Matrix::operator*(Matrix const&) const>:
+         :            Matrix::operator*(Matrix const&) const:
+    0.00 :   4022a0: stp     x29, x30, [sp, #-80]!
+    0.00 :   4022a4: mov     x29, sp
+    0.00 :   4022a8: stp     x21, x22, [sp, #32]
+    0.00 :   4022ac: mov     x22, x0
+    0.00 :   4022b0: ldr     w0, [x1]
+    0.00 :   4022b4: stp     x19, x20, [sp, #16]
+    0.00 :   4022b8: mov     x19, x1
+    0.00 :   4022bc: ldr     w1, [x22, #4]
+    0.00 :   4022c0: stp     x23, x24, [sp, #48]
+    0.00 :   4022c4: str     x25, [sp, #64]
+    0.00 :   4022c8: cmp     w1, w0
+    0.00 :   4022cc: b.ne    402418 <Matrix::operator*(Matrix const&) const+0x178>  // b.any
+    0.00 :   4022d0: ldr     w1, [x19, #4]
+    0.00 :   4022d4: mov     x20, x8
+    0.00 :   4022d8: ldr     w0, [x22]
+    0.00 :   4022dc: mov     x2, #0xfffffffffffffff          // #1152921504606846975
+    0.00 :   4022e0: stp     w0, w1, [x8]
+    0.00 :   4022e4: mul     w0, w0, w1
+    0.00 :   4022e8: sxtw    x0, w0
+    0.00 :   4022ec: cmp     x0, x2
+    0.00 :   4022f0: b.hi    40240c <Matrix::operator*(Matrix const&) const+0x16c>  // b.pmore
+    0.00 :   4022f4: add     x23, x8, #0x8
+    0.00 :   4022f8: str     xzr, [x8, #8]
+    0.00 :   4022fc: lsl     x25, x0, #3
+    0.00 :   402300: stp     xzr, xzr, [x23, #8]
+    0.00 :   402304: cbz     x0, 4023f8 <Matrix::operator*(Matrix const&) const+0x158>
+    0.00 :   402308: mov     x0, x25
+    0.00 :   40230c: bl      401280 <operator new(unsigned long)@plt>
+    0.00 :   402310: str     x0, [x20, #8]
+    0.00 :   402314: add     x24, x0, x25
+    0.00 :   402318: str     x24, [x23, #16]
+    0.00 :   40231c: mov     x21, x0
+    0.00 :   402320: cmp     x24, x0
+    0.00 :   402324: b.eq    402334 <Matrix::operator*(Matrix const&) const+0x94>  // b.none
+    0.00 :   402328: mov     x2, x25
+    0.00 :   40232c: mov     w1, #0x0                        // #0
+    0.00 :   402330: bl      401210 <memset@plt>
+    0.00 :   402334: ldr     w11, [x22]
+    0.00 :   402338: str     x24, [x23, #8]
+    0.00 :   40233c: cmp     w11, #0x0
+    0.00 :   402340: b.le    4023dc <Matrix::operator*(Matrix const&) const+0x13c>
+    0.00 :   402344: ldr     w9, [x22, #4]
+    0.00 :   402348: mov     w10, #0x0                       // #0
+    0.00 :   40234c: mov     w8, #0x0                        // #0
+    0.00 :   402350: mov     w7, w9
+    0.00 :   402354: nop
+    0.00 :   402358: cmp     w9, #0x0
+    0.00 :   40235c: b.le    4023c8 <Matrix::operator*(Matrix const&) const+0x128>
+    0.00 :   402360: ldr     w4, [x19, #4]
+    0.00 :   402364: mov     w5, w10
+    0.00 :   402368: mov     w6, #0x0                        // #0
+    0.00 :   40236c: nop
+    0.08 :   402370: cmp     w4, #0x0
+    0.00 :   402374: b.le    4023b8 <Matrix::operator*(Matrix const&) const+0x118>
+    0.18 :   402378: ldr     w1, [x20, #4]
+    0.00 :   40237c: mov     x0, #0x0                        // #0
+    0.18 :   402380: ldr     x2, [x19, #8]
+    0.04 :   402384: ldr     x3, [x22, #8]
+    0.00 :   402388: mul     w1, w8, w1
+    0.00 :   40238c: add     x2, x2, w6, sxtw #3
+    0.00 :   402390: add     x1, x21, w1, sxtw #3
+    0.03 :   402394: add     x3, x3, w5, sxtw #3
+    1.66 :   402398: ldr     d2, [x2, x0, lsl #3]
+   77.91 :   40239c: ldr     d1, [x3]
+    8.86 :   4023a0: ldr     d0, [x1, x0, lsl #3]
+    0.05 :   4023a4: fmadd   d0, d2, d1, d0
+   10.98 :   4023a8: str     d0, [x1, x0, lsl #3]
+    0.01 :   4023ac: add     x0, x0, #0x1
+    0.00 :   4023b0: cmp     w4, w0
+    0.00 :   4023b4: b.gt    402398 <Matrix::operator*(Matrix const&) const+0xf8>
+    0.00 :   4023b8: add     w5, w5, #0x1
+    0.00 :   4023bc: add     w6, w6, w4
+    0.03 :   4023c0: cmp     w7, w5
+    0.00 :   4023c4: b.ne    402370 <Matrix::operator*(Matrix const&) const+0xd0>  // b.any
+    0.00 :   4023c8: add     w8, w8, #0x1
+    0.00 :   4023cc: add     w7, w7, w9
+    0.00 :   4023d0: add     w10, w10, w9
+    0.00 :   4023d4: cmp     w8, w11
+    0.00 :   4023d8: b.ne    402358 <Matrix::operator*(Matrix const&) const+0xb8>  // b.any
+    0.00 :   4023dc: mov     x0, x20
+    0.00 :   4023e0: ldp     x19, x20, [sp, #16]
+    0.00 :   4023e4: ldp     x21, x22, [sp, #32]
+    0.00 :   4023e8: ldp     x23, x24, [sp, #48]
+    0.00 :   4023ec: ldr     x25, [sp, #64]
+    0.00 :   4023f0: ldp     x29, x30, [sp], #80
+    0.00 :   4023f4: ret
+    0.00 :   4023f8: str     xzr, [x8, #8]
+    0.00 :   4023fc: mov     x21, #0x0                       // #0
+    0.00 :   402400: mov     x24, #0x0                       // #0
+    0.00 :   402404: str     xzr, [x23, #16]
+    0.00 :   402408: b       402334 <Matrix::operator*(Matrix const&) const+0x94>
+    0.00 :   40240c: adrp    x0, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   402410: add     x0, x0, #0x150
+    0.00 :   402414: bl      401200 <std::__throw_length_error(char const*)@plt>
+    0.00 :   402418: mov     x0, #0x10                       // #16
+    0.00 :   40241c: bl      4011f0 <__cxa_allocate_exception@plt>
+    0.00 :   402420: adrp    x1, 405000 <to_bidiagonal(Matrix const&, Matrix&, Matrix&)+0xf30>
+    0.00 :   402424: mov     x19, x0
+    0.00 :   402428: add     x1, x1, #0x120
+    0.00 :   40242c: bl      4013d0 <std::invalid_argument::invalid_argument(char const*)@plt>
+    0.00 :   402430: adrp    x2, 401000 <__abi_tag+0xd88>
+    0.00 :   402434: adrp    x1, 41f000 <__FRAME_END__+0x191cc>
+    0.00 :   402438: mov     x0, x19
+    0.00 :   40243c: add     x2, x2, #0x360
+    0.00 :   402440: add     x1, x1, #0xda0
+    0.00 :   402444: bl      401380 <__cxa_throw@plt>
+    0.00 :   402448: mov     x1, x0
+    0.00 :   40244c: mov     x0, x19
+    0.00 :   402450: mov     x19, x1
+    0.00 :   402454: bl      401240 <__cxa_free_exception@plt>
+    0.00 :   402458: mov     x0, x19
+    0.00 :   40245c: bl      4013a0 <_Unwind_Resume@plt>

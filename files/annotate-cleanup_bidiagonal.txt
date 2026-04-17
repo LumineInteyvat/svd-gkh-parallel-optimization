@@ -1,0 +1,42 @@
+ Percent |	Source code & Disassembly of main for cycles:u (5744 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :            Disassembly of section .text:
+         :
+         :            0000000000402a10 <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)>:
+         :            (anonymous namespace)::cleanup_bidiagonal(Matrix&, double):
+    0.00 :   402a10: ldr     w8, [x0]
+    0.00 :   402a14: cmp     w8, #0x0
+    0.00 :   402a18: b.le    402a88 <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x78>
+    0.00 :   402a1c: ldr     w5, [x0, #4]
+    0.00 :   402a20: mov     w4, #0x0                        // #0
+    0.00 :   402a24: mov     w3, #0x0                        // #0
+    0.00 :   402a28: mov     w7, #0x0                        // #0
+    0.00 :   402a2c: nop
+    0.03 :   402a30: add     w7, w7, #0x1
+    0.00 :   402a34: mov     w1, #0x0                        // #0
+    0.00 :   402a38: cmp     w5, #0x0
+    0.00 :   402a3c: b.le    402a78 <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x68>
+    0.24 :   402a40: add     w2, w1, w4
+    0.03 :   402a44: cmp     w3, w1
+    0.02 :   402a48: b.eq    402a6c <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x5c>  // b.none
+    2.44 :   402a4c: sxtw    x2, w2
+    0.00 :   402a50: cmp     w1, w7
+    0.00 :   402a54: b.eq    402a6c <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x5c>  // b.none
+    1.44 :   402a58: ldr     x6, [x0, #8]
+   10.13 :   402a5c: ldr     d1, [x6, x2, lsl #3]
+    0.03 :   402a60: fabs    d1, d1
+    0.00 :   402a64: fcmpe   d1, d0
+    0.00 :   402a68: b.ls    402a8c <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x7c>  // b.plast
+   55.83 :   402a6c: add     w1, w1, #0x1
+    0.00 :   402a70: cmp     w1, w5
+    0.00 :   402a74: b.ne    402a40 <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x30>  // b.any
+    0.00 :   402a78: add     w3, w3, #0x1
+    0.00 :   402a7c: add     w4, w4, w5
+    0.00 :   402a80: cmp     w8, w7
+    0.00 :   402a84: b.ne    402a30 <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x20>  // b.any
+    0.00 :   402a88: ret
+   29.79 :   402a8c: str     xzr, [x6, x2, lsl #3]
+    0.00 :   402a90: b       402a6c <(anonymous namespace)::cleanup_bidiagonal(Matrix&, double)+0x5c>

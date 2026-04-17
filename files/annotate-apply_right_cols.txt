@@ -1,0 +1,86 @@
+ Percent |	Source code & Disassembly of main for cycles:u (41574 samples, percent: local period)
+-----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :            Disassembly of section .text:
+         :
+         :            0000000000402a94 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)>:
+         :            (anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double):
+    0.00 :   402a94: ldr     w11, [x0]
+    0.00 :   402a98: sub     sp, sp, #0x40
+    0.00 :   402a9c: and     w9, w11, #0xfffffffe
+    0.00 :   402aa0: cmp     w9, #0x0
+    0.01 :   402aa4: b.le    402bc0 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)+0x12c>
+    0.00 :   402aa8: mov     x12, x0
+    0.00 :   402aac: ldr     w10, [x0, #4]
+    0.00 :   402ab0: dup     v6.2d, v0.d[0]
+    0.00 :   402ab4: mov     w6, #0x0                        // #0
+    0.00 :   402ab8: dup     v7.2d, v1.d[0]
+    0.00 :   402abc: ldr     x3, [x12, #8]!
+    0.00 :   402ac0: mul     w5, w6, w10
+    0.00 :   402ac4: madd    w4, w6, w10, w10
+    0.00 :   402ac8: add     w6, w6, #0x2
+    0.00 :   402acc: add     w8, w1, w5
+    0.00 :   402ad0: add     w5, w2, w5
+    0.00 :   402ad4: add     w7, w1, w4
+    0.00 :   402ad8: add     w4, w2, w4
+    0.00 :   402adc: sxtw    x8, w8
+    0.00 :   402ae0: sxtw    x5, w5
+    0.00 :   402ae4: sxtw    x7, w7
+    0.00 :   402ae8: sxtw    x4, w4
+    1.43 :   402aec: ldr     d2, [x3, x8, lsl #3]
+   10.37 :   402af0: str     d2, [sp]
+    0.01 :   402af4: ldr     d2, [x3, x7, lsl #3]
+   13.78 :   402af8: str     d2, [sp, #8]
+    1.05 :   402afc: ldr     d2, [x3, x5, lsl #3]
+    1.99 :   402b00: ldr     q4, [sp]
+   18.29 :   402b04: str     d2, [sp, #16]
+    0.01 :   402b08: ldr     d2, [x3, x4, lsl #3]
+    1.19 :   402b0c: fmul    v3.2d, v4.2d, v6.2d
+    0.17 :   402b10: ldr     x3, [x12]
+    1.08 :   402b14: str     d2, [sp, #24]
+    0.33 :   402b18: ldr     q5, [sp, #16]
+    9.55 :   402b1c: fmul    v2.2d, v5.2d, v6.2d
+    0.97 :   402b20: fmls    v3.2d, v5.2d, v7.2d
+    0.02 :   402b24: fmla    v2.2d, v4.2d, v7.2d
+    7.44 :   402b28: stp     q3, q2, [sp, #32]
+    0.01 :   402b2c: ldr     d3, [sp, #32]
+   27.65 :   402b30: str     d3, [x3, x8, lsl #3]
+    0.00 :   402b34: ldr     d2, [sp, #48]
+    3.08 :   402b38: str     d2, [x3, x5, lsl #3]
+    0.00 :   402b3c: ldr     d2, [sp, #40]
+    0.04 :   402b40: str     d2, [x3, x7, lsl #3]
+    0.00 :   402b44: ldr     d2, [sp, #56]
+    1.53 :   402b48: str     d2, [x3, x4, lsl #3]
+    0.00 :   402b4c: cmp     w9, w6
+    0.00 :   402b50: b.gt    402ac0 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)+0x2c>
+    0.00 :   402b54: mov     w4, w9
+    0.00 :   402b58: cmp     w11, w4
+    0.00 :   402b5c: b.le    402bb8 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)+0x124>
+    0.00 :   402b60: ldr     w3, [x0, #4]
+    0.00 :   402b64: sxtw    x1, w1
+    0.00 :   402b68: ldr     x6, [x0, #8]
+    0.00 :   402b6c: sxtw    x2, w2
+    0.00 :   402b70: sub     x2, x2, x1
+    0.00 :   402b74: sbfiz   x5, x3, #3, #32
+    0.00 :   402b78: mul     w0, w3, w4
+    0.00 :   402b7c: add     x0, x1, w0, sxtw
+    0.00 :   402b80: add     x0, x6, x0, lsl #3
+    0.00 :   402b84: nop
+    0.00 :   402b88: ldr     d2, [x0, x2, lsl #3]
+    0.00 :   402b8c: add     w4, w4, #0x1
+    0.00 :   402b90: ldr     d4, [x0]
+    0.00 :   402b94: fmul    d3, d1, d2
+    0.00 :   402b98: fmul    d2, d0, d2
+    0.00 :   402b9c: fnmsub  d3, d0, d4, d3
+    0.00 :   402ba0: fmadd   d2, d1, d4, d2
+    0.00 :   402ba4: str     d3, [x0]
+    0.00 :   402ba8: str     d2, [x0, x2, lsl #3]
+    0.00 :   402bac: add     x0, x0, x5
+    0.00 :   402bb0: cmp     w11, w4
+    0.00 :   402bb4: b.ne    402b88 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)+0xf4>  // b.any
+    0.00 :   402bb8: add     sp, sp, #0x40
+    0.00 :   402bbc: ret
+    0.00 :   402bc0: mov     w4, #0x0                        // #0
+    0.00 :   402bc4: b       402b58 <(anonymous namespace)::apply_right_cols(Matrix&, int, int, double, double)+0xc4>
